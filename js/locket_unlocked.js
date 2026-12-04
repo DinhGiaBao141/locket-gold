@@ -196,6 +196,17 @@ if (ua.toLowerCase().includes("locket")) {
     var trietLyHomNay = danhSachTrietLyNgay[soNgayTrongNam % danhSachTrietLyNgay.length];
     // Full Event 12 tháng + Sinh nhật 14/1 cho caption "dgb"
     var now = new Date();
+    // Tạo ngày tháng tiếng Anh tự động (ví dụ: 4th December 2026)
+    var tenThangTiengAnh = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+    var hauToNgay = "th";
+    if (day % 10 === 1 && day !== 11) { hauToNgay = "st"; }
+    else if (day % 10 === 2 && day !== 12) { hauToNgay = "nd"; }
+    else if (day % 10 === 3 && day !== 13) { hauToNgay = "rd"; }
+
+    var ngayTiengAnhHomNay = day + hauToNgay + " " + tenThangTiengAnh[now.getMonth()] + " " + now.getFullYear();
     var month = now.getMonth() + 1; // 1 - 12
     var day = now.getDate();
     var dayOfWeek = now.getDay(); // 0: Chủ nhật, 4: Thứ Năm
@@ -722,6 +733,21 @@ feature_discovery_popup_config: JSON.stringify({
             {
                 section: "🎨 Decorative by bao",
                 items: [ 
+                    {
+                        overlay_id: "caption:english_date_weather",
+                        source: "remote",
+                        caption: {
+                            background: {
+                                image: { type: "image", data: "cloud_cover", source: "local" },
+                                colors: ["#3A506B", "#5C768D", "#1C2541"]
+                            },
+                            icon: { type: "sf_symbol", data: "cloud.sun.fill", color: "#FFE066" },
+                            max_lines: 1,
+                            text: ngayTiengAnhHomNay,
+                            text_color: "#FFFFFF",
+                            type: "static_content"
+                        }
+                    },
                     { overlay_id: "caption:dgb_event", source: "remote", caption: { background: { colors: styleDgb.colors }, icon: { data: styleDgb.iconData, type: styleDgb.iconType }, max_lines: 1, text: "dgb", text_color: styleDgb.textColor, type: "static_content" } },
                     { overlay_id: "caption:bao", source: "remote", caption: { background: { colors: ["#B8E7FF", "#A8F5D0", "#DCCBFF"] }, icon: { data: "tortoise.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "bao", text_color: "#183153", type: "static_content" } },
                     { overlay_id: "caption:cu", source: "remote", caption: { background: { colors: ["#FFD6A5", "#FFF1A8", "#FFC4D6"] }, max_lines: 1, text: "Cu 🐎", text_color: "#633B24", type: "static_content" } },
