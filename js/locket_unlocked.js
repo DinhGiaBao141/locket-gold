@@ -53,19 +53,20 @@ var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
             interval: 2592000,
             profile_banner: true
         }),
-        feature_discovery_popup_config: JSON.stringify({
+feature_discovery_popup_config: JSON.stringify({
             tag: "LOCKET GOLD ALL FEATURES",
             tag_gradient: true,
             tag_style: "gold_gradient",
-            title: "chuc mung thang lon len locket gold nhe",
+            title: "Chúc mừng lên Locket Gold!",
             feature_set: [
                 {
                     title: "Nhớ follow dgb ✨",
-                    body: "Một follow của bạn, một niềm vui của mình 💛"
+                    body: "Một follow của bạn, một niềm vui của mình 💛",
+                    imageURL: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_views.png"
                 }
             ],
             primary_button_title: "Xong rồi nhé!",
-            campaign: "locket_gold_welcome_v4",
+            campaign: "locket_gold_welcome_v5",
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true
