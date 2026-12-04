@@ -7,16 +7,20 @@ if (ua.toLowerCase().includes("locket")) {
     obj.Attention = "Chuc mung thang lon!";
     obj.state = "UPDATE";
     obj.entries = obj.entries || {};
-// Tạo xúc xắc ngẫu nhiên 1 - 6 mỗi lần mở app
-var matXucXac = [
-    "🎲 Xúc xắc: 1 nút (Đen rồi bố)",
-    "🎲 Xúc xắc: 2 nút (Vẫn hơi đen)",
-    "🎲 Xúc xắc: 3 nút (Tạm Tạm)",
-    "🎲 Xúc xắc: 4 nút (Son nè)",
-    "🎲 Xúc xắc: 5 nút (Nay gặp nhiều may mắn)",
-    "🎲 Xúc xắc: 6 nút (Quý nhân phù trợ)"
-];
-var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
+// Mốc thời gian đổi mỗi 20 giây (20.000 ms) dùng chung cho Xúc xắc & Câu Trend
+    var khung20Giay = Math.floor(Date.now() / 20000);
+
+    // Tạo xúc xắc ngẫu nhiên 1 - 6 đổi mỗi 20 giây
+    var matXucXac = [
+        "🎲 Xúc xắc: 1 nút (Đen rồi bố)",
+        "🎲 Xúc xắc: 2 nút (Vẫn hơi đen)",
+        "🎲 Xúc xắc: 3 nút (Tạm Tạm)",
+        "🎲 Xúc xắc: 4 nút (Son nè)",
+        "🎲 Xúc xắc: 5 nút (Nay gặp nhiều may mắn)",
+        "🎲 Xúc xắc: 6 nút (Quý nhân phù trợ)"
+    ];
+    var indexXucXac = (khung20Giay + Math.floor(Math.random() * matXucXac.length)) % matXucXac.length;
+    var ketQuaXucXac = matXucXac[indexXucXac];
     // ============================================================
     // KHO CÂU TREND NGẪU NHIÊN (ĐỔI MỖI 30S) & CA DAO - TRIẾT LÝ MỖI NGÀY
     // ============================================================
