@@ -345,16 +345,21 @@ feature_discovery_popup_config: JSON.stringify({
             tag: "LOCKET GOLD ALL FEATURES",
             tag_gradient: true,
             tag_style: "gold_gradient",
-            title: "Chúc mừng lên Locket Gold!",
+            title: "Lên Locket Gold!",
             feature_set: [
                 {
                     title: "Nhớ follow dgb ✨",
                     body: "Một follow của bạn, một niềm vui của mình 💛",
                     imageURL: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_views.png"
+                },
+                {
+                    title: "Tư duy Doanh nhân 💼",
+                    body: danhNgonHomNay,
+                    imageURL: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_widgets.png"
                 }
             ],
             primary_button_title: "Xong rồi nhé!",
-            campaign: "locket_gold_welcome_v5",
+            campaign: "locket_gold_welcome_v6",
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true
@@ -644,7 +649,47 @@ feature_discovery_popup_config: JSON.stringify({
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
-        overlay_items: JSON.stringify([ {
+        overlay_items: JSON.stringify([  
+            {
+                section: "💼 Danh ngôn Doanh nhân & Vĩ nhân",
+                items: [
+                    {
+                        overlay_id: "caption:quote_hom_nay",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#0F172A", "#1E3A8A", "#3B82F6"] },
+                            icon: { data: "💼", type: "emoji" },
+                            max_lines: 2,
+                            text: danhNgonHomNay,
+                            text_color: "#F8FAFC",
+                            type: "static_content"
+                        }
+                    },
+                    ...danhSachDanhNhan.map(function (cauNoi, idx) {
+                        var bangMau = [
+                            ["#18181B", "#3F3F46", "#71717A"],
+                            ["#090D16", "#1E293B", "#0284C7"],
+                            ["#1E3A8A", "#2563EB", "#60A5FA"],
+                            ["#14532D", "#15803D", "#4ADE80"],
+                            ["#7C2D12", "#C2410C", "#FB923C"],
+                            ["#3B0764", "#6B21A8", "#C084FC"]
+                        ];
+                        return {
+                            overlay_id: "caption:danh_nhan_" + idx,
+                            source: "remote",
+                            caption: {
+                                background: { colors: bangMau[idx % bangMau.length] },
+                                icon: { data: "💡", type: "emoji" },
+                                max_lines: 2,
+                                text: cauNoi,
+                                text_color: "#FFFFFF",
+                                type: "static_content"
+                            }
+                        };
+                    })
+                ]
+            },
+            {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
                     {
