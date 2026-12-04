@@ -19,7 +19,7 @@ var matXucXac = [
 var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
 
     // ============================================================
-    // // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
+// 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
     // ============================================================
     Object.assign(obj.entries, {
         feature_gates: JSON.stringify({
@@ -73,6 +73,10 @@ var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
         android_subscribe_gold_button_enabled: "false",
         profile_badge_visible: "true",
         lunar_new_year_app_icon_enabled: "true",
+        camera_themes_enabled: "true",
+        custom_camera_theme_enabled: "true",
+        gold_camera_themes_enabled: "true",
+        app_icon_picker_enabled: "true",
         settings_facebook_url: "https://www.facebook.com/dinhgiabao1401/",
         settings_instagram_url: "https://www.instagram.com/z.dgb14_/",
         settings_tiktok_url: "https://www.tiktok.com/@im_dgb141"
