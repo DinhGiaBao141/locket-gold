@@ -19,7 +19,7 @@ var matXucXac = [
 var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
 
     // ============================================================
-    // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
+    // // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
     // ============================================================
     Object.assign(obj.entries, {
         feature_gates: JSON.stringify({
@@ -61,12 +61,11 @@ var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
             feature_set: [
                 {
                     title: "Nhớ follow dgb ✨",
-                    body: "Một follow của bạn, một niềm vui của mình 💛",
-                    imageURL: "https://i.ibb.co/KzVzYmSL/Locket-Gold-Celebration-Poster-1.png"
+                    body: "Một follow của bạn, một niềm vui của mình 💛"
                 }
             ],
             primary_button_title: "Xong rồi nhé!",
-            campaign: "locket_gold_welcome_v3",
+            campaign: "locket_gold_welcome_v4",
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true
