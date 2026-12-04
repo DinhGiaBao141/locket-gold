@@ -17,12 +17,187 @@ var matXucXac = [
     "🎲 Xúc xắc: 6 nút (Quý nhân phù trợ)"
 ];
 var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
+    // ============================================================
+    // KHO CÂU TREND NGẪU NHIÊN (ĐỔI MỖI 30S) & CA DAO - TRIẾT LÝ MỖI NGÀY
+    // ============================================================
+    var danhSachTrend30s = [
+        // Trend mạng xã hội & Gen Z
+        "Đang trong quá trình tích lũy tài sản",
+        "Ví mỏng nhưng lòng dày",
+        "Hết tiền nhưng vẫn sang",
+        "Đi làm để đóng tiền nhà",
+        "Đỉnh nóc kịch trần bay phấp phới",
+        "Vượt mức pickleball",
+        "Gia trưởng mới lo được cho em",
+        "Ngoan xinh yêu của anh đâu rồi",
+        "Không tử xinh xinh mãiiii",
+        "Chống thế b nào được",
+        "Chan bố mày đi",
+        "Hết nước chấm",
+        "Thế thì chịu rồi",
+        "Sơ hở là báo",
+        "Check VAR liền",
+        "Tinh hoa hội tụ",
+        "Phụ tình không phụ bản",
+        "Tui không hơn thua, tui hơn hẳn",
+        "Cái nết kỳ ghê",
+        "Bốc trúng sít rịt",
+        "Hên lắm mới xui được vậy á",
+        "Xin vĩnh biệt cụ",
+        "Não đang bảo trì",
+        "Overthinking vai chưởng",
+        "Cảnh báo: pin người dùng còn 1%",
+        "Nhiệm vụ hôm nay: nằm im",
+        "Mai tính, nay ngủ",
+        "Độc lập tài chính, độc thân tình cảm",
+        "Có tiền làm phiền thiên hạ",
+        "Tuyệt đối điện ảnh",
+        "Ra đường nể mỗi anh",
+        "Nhìn là biết uy tín",
+        "Flex đến hơi thở cuối",
+        "Oách xà lách",
+        "Hảo hán",
+        "Này là hết cứu",
+        "Tới công chuyện nữa rồi",
+        "Hay ra dẻ quá à",
+        "Mắc cỡ quá hai ơi",
+        "Thân chưa mà dỡn",
+        "Bạn mình nhưng hệ điều hành lạ",
+        "Tưởng gì, hóa ra tưởng tượng",
+        "Bé hông có sai, tại đời sai",
+        "Giảm sức mạnh con tướng",
+        "Cứ từ từ khoai sẽ nhừ",
+        "Nói ít thôi, lộ hết bây giờ",
+        "Thân ai nấy lo, drama ai nấy hóng",
+        "Đi làm vì đam mê, nhận lương vì trách nhiệm",
+        "Sáng dậy đi làm như một vị thần, tối về như một vị thần kinh",
+        "Tiền không mua được hạnh phúc, nhưng nhiều tiền thì mua được",
+        "Đời cho gì nhận nấy, trừ deadline",
+        "Cần nạp cafein gấp",
+        "Lương chưa về mà hóa đơn đã tới",
+        "Tâm bất biến giữa dòng đời vạn biến, trừ lúc hết tiền",
+        "Học không chơi đánh rơi tuổi trẻ, chơi không học vừa khỏe vừa vui",
+        "Trên thông thiên văn, dưới tường địa lý, giữa mù tin học",
+        "Nắng mưa là chuyện của trời, còn lười là chuyện của tôi",
+        "Bề ngoài thảnh thơi, bên trong bão tố",
+        "Miệng cười nhưng lòng đang khóc thầm",
+        "Trời sinh ra tính dịu hiền, chỉ khi hết tiền mới hay cọc",
+        "Đừng bao giờ từ bỏ ước mơ, hãy tắt báo thức và ngủ tiếp",
+        "Người thành công luôn có lối đi riêng, và thường hay bị lạc",
+        "Đẹp trai/xinh gái không phải là cái tội, nhưng mà hơi mệt",
+        "Không phải gu của tất cả, may quá",
+        "Cái gì không mua được bằng tiền thì mua được bằng rất nhiều tiền",
+        "Yêu đương gì tầm này, lo kiếm tiền đi",
+        "Tình yêu như bát bún riêu, bao nhiêu sợi bún bấy nhiêu sợi tình",
+        "Gió đưa cành trúc la đà, ai xem Locket chắc là thích tui",
+        "Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là hết pin",
+        "Thuận vợ thuận chồng tát biển Đông cũng cạn, thuận tay bấm chụp là đăng liền",
+        "Có công mài sắt có ngày chai tay",
+        "Học tài thi phận, lận đận qua môn",
+        "Thất bại là mẹ thành công, nhưng mà hơi nhiều mẹ",
+        "Lửa thử vàng, gian nan thử sức, hết tiền thử lòng",
+        "Đừng để nước đến chân mới nhảy, hãy tập bơi từ bây giờ"
+    ];
+
+    // Mốc thời gian đổi mỗi 30 giây (30.000 ms)
+    var khung30Giay = Math.floor(Date.now() / 30000);
+    var indexTrend = (khung30Giay + Math.floor(Math.random() * danhSachTrend30s.length)) % danhSachTrend30s.length;
+    var cauTrendNgauNhien = danhSachTrend30s[indexTrend];
+
+    var danhSachTrietLyNgay = [
+        // Ca dao - Tục ngữ - Thành ngữ Việt Nam (Nhân sinh & Đạo lý)
+        "Có công mài sắt, có ngày nên kim.",
+        "Đi một ngày đàng, học một sàng khôn.",
+        "Ăn quả nhớ kẻ trồng cây.",
+        "Uống nước nhớ nguồn.",
+        "Lá lành đùm lá rách.",
+        "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+        "Thương người như thể thương thân.",
+        "Ở hiền gặp lành.",
+        "Gieo nhân nào gặt quả nấy.",
+        "Cây ngay không sợ chết đứng.",
+        "Vàng thật không sợ lửa.",
+        "Đói cho sạch, rách cho thơm.",
+        "Giấy rách phải giữ lấy lề.",
+        "Tốt gỗ hơn tốt nước sơn.",
+        "Cái nết đánh chết cái đẹp.",
+        "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau.",
+        "Chim khôn kêu tiếng rảnh rang, người khôn nói tiếng dịu dàng dễ nghe.",
+        "Học ăn, học nói, học gói, học mở.",
+        "Tiên học lễ, hậu học văn.",
+        "Không thầy đố mày làm nên.",
+        "Muốn sang thì bắc cầu kiều, muốn con hay chữ thì yêu lấy thầy.",
+        "Gần mực thì đen, gần đèn thì rạng.",
+        "Chọn bạn mà chơi, chọn nơi mà ở.",
+        "Bán anh em xa, mua láng giềng gần.",
+        "Một giọt máu đào hơn ao nước lã.",
+        "Anh em như thể tay chân, rách lành đùm bọc dở hay đỡ đần.",
+        "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.",
+        "Biết người biết ta, trăm trận trăm thắng.",
+        "Thất bại là mẹ thành công.",
+        "Chớ thấy sóng cả mà ngã tay chèo.",
+        "Lửa thử vàng, gian nan thử sức.",
+        "Có chí thì nên.",
+        "Kiến tha lâu cũng đầy tổ.",
+        "Nước chảy đá mòn.",
+        "Tích tiểu thành đại.",
+        "Cần cù bù thông minh.",
+        "Tay làm hàm nhai, tay quai miệng trễ.",
+        "Phi thương bất phú.",
+        "Buôn có bạn, bán có phường.",
+        "Thuận buồm xuôi gió.",
+        "An cư lạc nghiệp.",
+        "Đất lành chim đậu.",
+        "Nhập gia tùy tục.",
+        "Đêm tháng năm chưa nằm đã sáng, ngày tháng mười chưa cười đã tối.",
+        "Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm.",
+        "Trăng quầng thì hạn, trăng tán thì mưa.",
+        "Cái khó ló cái khôn.",
+        "Trong cái rủi có cái may.",
+        "Tái ông thất mã, họa phúc khôn lường.",
+        "Dục tốc bất đạt.",
+        "Chậm mà chắc.",
+        "Đứng núi này trông núi nọ.",
+        "Trèo cao ngã đau.",
+        "Cẩn tắc vô áy náy.",
+        "Phòng bệnh hơn chữa bệnh.",
+        "Một nụ cười bằng mười thang thuốc bổ.",
+        "Sức khỏe là vàng.",
+        "Thời gian là vàng bạc.",
+        "Việc hôm nay chớ để ngày mai.",
+        "Nhân vô thập toàn.",
+        "Sông có khúc, người có lúc.",
+        "Ai giàu ba họ, ai khó ba đời.",
+        "Hữu xạ tự nhiên hương.",
+        "Thùng rỗng kêu to.",
+        "Im lặng là vàng.",
+        "Đường đi khó không khó vì ngăn sông cách núi, mà khó vì lòng người ngại núi e sông.",
+        "Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.",
+        "Nhiễu điều phủ lấy giá gương, người trong một nước phải thương nhau cùng.",
+        "Thuận vợ thuận chồng tát biển Đông cũng cạn.",
+        "Của chồng công vợ.",
+        "Yêu nhau mấy núi cũng trèo, mấy sông cũng lội, mấy đèo cũng qua.",
+        "Đèn nhà ai nấy rạng.",
+        "Ăn cây nào rào cây ấy.",
+        "Trâu buộc ghét trâu ăn.",
+        "Mất bò mới lo làm chuồng.",
+        "Nước đến chân mới nhảy.",
+        "Nhàn cư vi bất thiện.",
+        "Khéo ăn thì no, khéo co thì ấm.",
+        "Liệu cơm gắp mắm.",
+        "Tấc đất tấc vàng."
+    ];
+
+    // Cố định 1 câu ca dao / tục ngữ / triết lý duy nhất cho trọn vẹn 24h của ngày hôm đó
+    var soNgayTrongNam = Math.floor(Date.now() / 86400000);
+    var trietLyHomNay = danhSachTrietLyNgay[soNgayTrongNam % danhSachTrietLyNgay.length];
     // Full Event 12 tháng + Sinh nhật 14/1 cho caption "dgb"
     var now = new Date();
     var month = now.getMonth() + 1; // 1 - 12
     var day = now.getDate();
     var dayOfWeek = now.getDay(); // 0: Chủ nhật, 4: Thứ Năm
     var weekOfMonth = Math.ceil(day / 7);
+    
 
     // Mặc định ngày thường: Gold ánh kim sang trọng
     var styleDgb = {
@@ -469,7 +644,35 @@ feature_discovery_popup_config: JSON.stringify({
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
-        overlay_items: JSON.stringify([
+        overlay_items: JSON.stringify([ {
+                section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
+                items: [
+                    {
+                        overlay_id: "caption:cau_trend_30s",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#1F1C18", "#8E6E3E", "#D4A017"] },
+                            icon: { data: "🎲", type: "emoji" },
+                            max_lines: 2,
+                            text: cauTrendNgauNhien,
+                            text_color: "#FFFFFF",
+                            type: "static_content"
+                        }
+                    },
+                    {
+                        overlay_id: "caption:triet_ly_moi_ngay",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#1E293B", "#334155", "#64748B"] },
+                            icon: { data: "📜", type: "emoji" },
+                            max_lines: 2,
+                            text: trietLyHomNay,
+                            text_color: "#F8FAFC",
+                            type: "static_content"
+                        }
+                    }
+                ]
+            },
             {
                 section: "🎨 General",
                 items: [
