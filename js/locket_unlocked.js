@@ -195,7 +195,6 @@ if (ua.toLowerCase().includes("locket")) {
     var soNgayTrongNam = Math.floor(Date.now() / 86400000);
     var trietLyHomNay = danhSachTrietLyNgay[soNgayTrongNam % danhSachTrietLyNgay.length];
     // Full Event 12 tháng + Sinh nhật 14/1 cho caption "dgb"
-    // Full Event 12 tháng + Sinh nhật 14/1 cho caption "dgb"
     var now = new Date();
     var month = now.getMonth() + 1; // 1 - 12
     var day = now.getDate();
