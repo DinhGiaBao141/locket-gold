@@ -611,7 +611,7 @@ feature_discovery_popup_config: JSON.stringify({
         timestamp_based_history_fetches: "true",
         get_latest_moment_v2: "true",
         fetch_users_from_cloud_function: "true",
-        refresh_interval: "60",
+        refresh_interval: "20",
         firestore_refresh_v2: "true",
         firestore_refresh_v3: "true",
         keychain_access_retries: "true",
