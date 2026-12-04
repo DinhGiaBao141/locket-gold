@@ -655,10 +655,11 @@ feature_discovery_popup_config: JSON.stringify({
         music_caption_song_preview_enabled: "true",
         link_caption_link_enabled: "true",
         overlay_dynamic_captions: JSON.stringify([
-            "standard", "poll", "color_palette", "review", "music", "location",
-            "weather", "time", "streak", "star_sign", "party_time", "locket_count",
-            "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
-        ]),
+    "standard", "poll", "color_palette", "review", "music", "location",
+    "weather", "time", "streak", "star_sign", "party_time", "locket_count",
+    "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026",
+    "quote", "breaking_news"
+]),
         overlay_items: JSON.stringify([ {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
