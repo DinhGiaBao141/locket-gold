@@ -773,6 +773,18 @@ feature_discovery_popup_config: JSON.stringify({
                     }
                 ]
             },
+                                       {
+                        overlay_id: "caption:danh_ngon_moi_ngay",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#0F172A", "#1E3A8A", "#3B82F6"] },
+                            icon: { data: "💡", type: "emoji" },
+                            max_lines: 2,
+                            text: danhNgonHomNay,
+                            text_color: "#F8FAFC",
+                            type: "static_content"
+                        }
+                    },
             {
                 section: "🎨 General",
                 items: [
