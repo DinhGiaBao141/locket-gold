@@ -3,7 +3,7 @@
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = JSON.parse($response.body);
 
-if (ua.includes("Locket")) {
+if (ua.toLowerCase().includes("locket")) {
     obj.Attention = "Chuc mung thang lon!";
     obj.entries = obj.entries || {};
 // Tạo xúc xắc ngẫu nhiên 1 - 6 mỗi lần mở app
