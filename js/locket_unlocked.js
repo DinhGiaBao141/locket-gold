@@ -5,6 +5,7 @@ var obj = JSON.parse($response.body);
 
 if (ua.toLowerCase().includes("locket")) {
     obj.Attention = "Chuc mung thang lon!";
+    obj.state = "UPDATE";
     obj.entries = obj.entries || {};
 // Tạo xúc xắc ngẫu nhiên 1 - 6 mỗi lần mở app
 var matXucXac = [
