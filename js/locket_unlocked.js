@@ -697,8 +697,6 @@ feature_discovery_popup_config: JSON.stringify({
             },
             {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
-            {
-                section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
                     {
                         overlay_id: "caption:cau_trend_30s",
