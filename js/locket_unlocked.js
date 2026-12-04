@@ -678,7 +678,7 @@ feature_discovery_popup_config: JSON.stringify({
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
         overlay_items: JSON.stringify([  
-            {
+{
                 section: "💼 Danh ngôn Mỗi Ngày",
                 items: [
                     {
@@ -695,30 +695,8 @@ feature_discovery_popup_config: JSON.stringify({
                     }
                 ]
             },
-                    ...danhSachDanhNhan.map(function (cauNoi, idx) {
-                        var bangMau = [
-                            ["#18181B", "#3F3F46", "#71717A"],
-                            ["#090D16", "#1E293B", "#0284C7"],
-                            ["#1E3A8A", "#2563EB", "#60A5FA"],
-                            ["#14532D", "#15803D", "#4ADE80"],
-                            ["#7C2D12", "#C2410C", "#FB923C"],
-                            ["#3B0764", "#6B21A8", "#C084FC"]
-                        ];
-                        return {
-                            overlay_id: "caption:danh_nhan_" + idx,
-                            source: "remote",
-                            caption: {
-                                background: { colors: bangMau[idx % bangMau.length] },
-                                icon: { data: "💡", type: "emoji" },
-                                max_lines: 2,
-                                text: cauNoi,
-                                text_color: "#FFFFFF",
-                                type: "static_content"
-                            }
-                        };
-                    })
-                ]
-            },
+            {
+                section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
             {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
