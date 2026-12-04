@@ -1,4 +1,4 @@
- 
+
 
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = JSON.parse($response.body);
@@ -7,20 +7,16 @@ if (ua.toLowerCase().includes("locket")) {
     obj.Attention = "Chuc mung thang lon!";
     obj.state = "UPDATE";
     obj.entries = obj.entries || {};
-// Mốc thời gian đổi mỗi 20 giây (20.000 ms) dùng chung cho Xúc xắc & Câu Trend
-    var khung20Giay = Math.floor(Date.now() / 20000);
-
-    // Tạo xúc xắc ngẫu nhiên 1 - 6 đổi mỗi 20 giây
-    var matXucXac = [
-        "🎲 Xúc xắc: 1 nút (Đen rồi bố)",
-        "🎲 Xúc xắc: 2 nút (Vẫn hơi đen)",
-        "🎲 Xúc xắc: 3 nút (Tạm Tạm)",
-        "🎲 Xúc xắc: 4 nút (Son nè)",
-        "🎲 Xúc xắc: 5 nút (Nay gặp nhiều may mắn)",
-        "🎲 Xúc xắc: 6 nút (Quý nhân phù trợ)"
-    ];
-    var indexXucXac = (khung20Giay + Math.floor(Math.random() * matXucXac.length)) % matXucXac.length;
-    var ketQuaXucXac = matXucXac[indexXucXac];
+// Tạo xúc xắc ngẫu nhiên 1 - 6 mỗi lần mở app
+var matXucXac = [
+    "🎲 Xúc xắc: 1 nút (Đen rồi bố)",
+    "🎲 Xúc xắc: 2 nút (Vẫn hơi đen)",
+    "🎲 Xúc xắc: 3 nút (Tạm Tạm)",
+    "🎲 Xúc xắc: 4 nút (Son nè)",
+    "🎲 Xúc xắc: 5 nút (Nay gặp nhiều may mắn)",
+    "🎲 Xúc xắc: 6 nút (Quý nhân phù trợ)"
+];
+var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
     // ============================================================
     // KHO CÂU TREND NGẪU NHIÊN (ĐỔI MỖI 30S) & CA DAO - TRIẾT LÝ MỖI NGÀY
     // ============================================================
@@ -103,8 +99,9 @@ if (ua.toLowerCase().includes("locket")) {
         "Đừng để nước đến chân mới nhảy, hãy tập bơi từ bây giờ"
     ];
 
-// Dùng chung mốc 20 giây đã khai báo ở đầu file
-    var indexTrend = (khung20Giay + Math.floor(Math.random() * danhSachTrend30s.length)) % danhSachTrend30s.length;
+    // Mốc thời gian đổi mỗi 30 giây (30.000 ms)
+    var khung30Giay = Math.floor(Date.now() / 30000);
+    var indexTrend = (khung30Giay + Math.floor(Math.random() * danhSachTrend30s.length)) % danhSachTrend30s.length;
     var cauTrendNgauNhien = danhSachTrend30s[indexTrend];
 
     var danhSachTrietLyNgay = [
@@ -194,108 +191,12 @@ if (ua.toLowerCase().includes("locket")) {
     // Cố định 1 câu ca dao / tục ngữ / triết lý duy nhất cho trọn vẹn 24h của ngày hôm đó
     var soNgayTrongNam = Math.floor(Date.now() / 86400000);
     var trietLyHomNay = danhSachTrietLyNgay[soNgayTrongNam % danhSachTrietLyNgay.length];
- // Kho 75 câu danh ngôn của vĩ nhân, triết gia & doanh nhân nổi tiếng (đổi mỗi 24h)
-    var danhSachDanhNhan = [
-        // Doanh nhân & Công nghệ
-        "Hãy luôn khát khao, hãy luôn dại khờ. - Steve Jobs",
-        "Thời gian của bạn có hạn, đừng lãng phí nó để sống cuộc đời của người khác. - Steve Jobs",
-        "Cách duy nhất để làm nên những điều vĩ đại là yêu những gì bạn làm. - Steve Jobs",
-        "Chất lượng quan trọng hơn số lượng. Một cú home run tốt hơn hai cú double. - Steve Jobs",
-        "Đừng so sánh bản thân với bất kỳ ai trên thế giới này. Làm vậy là tự xúc phạm chính mình. - Bill Gates",
-        "Thành công là một người thầy tồi tệ. Nó khiến những người thông minh nghĩ rằng họ không thể thất bại. - Bill Gates",
-        "Những khách hàng không hài lòng chính là nguồn học hỏi lớn nhất của bạn. - Bill Gates",
-        "Nếu bạn sinh ra trong nghèo khó, đó không phải lỗi của bạn. Nhưng nếu bạn chết trong nghèo khó, đó là lỗi của bạn. - Bill Gates",
-        "Khi điều gì đó đủ quan trọng, bạn vẫn làm ngay cả khi tỷ lệ thành công không nghiêng về phía bạn. - Elon Musk",
-        "Sự kiên trì rất quan trọng. Bạn không nên bỏ cuộc trừ khi bị ép phải bỏ cuộc. - Elon Musk",
-        "Thất bại là một lựa chọn ở đây. Nếu mọi thứ không thất bại, bạn chưa đủ sáng tạo. - Elon Musk",
-        "Nếu bạn không thể chịu được những lời chỉ trích, đừng làm bất cứ điều gì mới mẻ hay thú vị. - Jeff Bezos",
-        "Cuộc đời quá ngắn ngủi để giao du với những người không biết tháo vát. - Jeff Bezos",
-        "Thương hiệu của một công ty giống như danh tiếng của một con người. - Jeff Bezos",
-        "Rủi ro lớn nhất là không chấp nhận bất kỳ rủi ro nào. - Mark Zuckerberg",
-        "Di chuyển nhanh và phá vỡ các giới hạn. - Mark Zuckerberg",
-        "Hôm nay thật khắc nghiệt, ngày mai còn khắc nghiệt hơn, nhưng ngày kia sẽ là ngày tươi sáng. - Jack Ma",
-        "Đừng bao giờ bỏ cuộc. Hôm nay khó khăn, ngày mai sẽ tồi tệ hơn, nhưng ngày sau nữa sẽ có nắng. - Jack Ma",
-        "Nếu bạn không từ bỏ, bạn vẫn còn cơ hội. Bỏ cuộc là thất bại lớn nhất. - Jack Ma",
-        "Giá cả là thứ bạn trả, giá trị là thứ bạn nhận được. - Warren Buffett",
-        "Rủi ro đến từ việc bạn không biết mình đang làm gì. - Warren Buffett",
-        "Chỉ mất 20 năm để xây dựng danh tiếng và 5 phút để hủy hoại nó. - Warren Buffett",
-        "Người nào nghĩ mình có thể và người nghĩ mình không thể đều đúng. - Henry Ford",
-        "Thất bại chỉ là cơ hội để bắt đầu lại một cách thông minh hơn. - Henry Ford",
-        "Đến với nhau là một sự khởi đầu, giữ được nhau là sự tiến triển, làm việc cùng nhau là thành công. - Henry Ford",
-
-        // Khoa học, Triết học & Văn học
-        "Trí tưởng tượng quan trọng hơn kiến thức. - Albert Einstein",
-        "Cuộc sống giống như lái một chiếc xe đạp. Để giữ thăng bằng, bạn phải tiếp tục di chuyển. - Albert Einstein",
-        "Người chưa từng mắc sai lầm là người chưa từng thử làm điều gì mới. - Albert Einstein",
-        "Giữa sự khó khăn luôn ẩn chứa cơ hội. - Albert Einstein",
-        "Thiên tài chỉ có 1% cảm hứng và 99% mồ hôi nước mắt. - Thomas Edison",
-        "Tôi không thất bại. Tôi chỉ vừa tìm ra 10.000 cách không hoạt động. - Thomas Edison",
-        "Điểm yếu lớn nhất của chúng ta nằm ở việc từ bỏ. Cách chắc chắn nhất để thành công là luôn thử thêm một lần nữa. - Thomas Edison",
-        "Học từ ngày hôm qua, sống cho ngày hôm nay, hy vọng cho ngày mai. - Albert Einstein",
-        "Kẻ thù lớn nhất của tri thức không phải là sự vô minh, mà là ảo tưởng về tri thức. - Stephen Hawking",
-        "Dù cuộc sống có khó khăn đến đâu, luôn có điều gì đó bạn có thể làm và thành công. - Stephen Hawking",
-        "Biết người là khôn ngoan, hiểu mình là giác ngộ. - Lão Tử",
-        "Hành trình vạn dặm bắt đầu từ một bước chân. - Lão Tử",
-        "Người chinh phục được người khác là người mạnh, người chinh phục được chính mình là người vĩ đại. - Lão Tử",
-        "Học mà không suy nghĩ thì vô ích, suy nghĩ mà không học thì nguy hiểm. - Khổng Tử",
-        "Không quan trọng bạn đi chậm thế nào, miễn là bạn không dừng lại. - Khổng Tử",
-        "Người quân tử cầu ở mình, kẻ tiểu nhân cầu ở người. - Khổng Tử",
-        "Tất cả những gì tôi biết là tôi không biết gì cả. - Socrates",
-        "Cuộc sống không được chiêm nghiệm là cuộc sống không đáng sống. - Socrates",
-        "Chúng ta là những gì chúng ta lặp đi lặp lại. Sự xuất sắc không phải là hành động, mà là thói quen. - Aristotle",
-        "Gốc rễ của học vấn thì đắng cay, nhưng quả của nó thì ngọt ngào. - Aristotle",
-        "Trở ngại trên con đường chính là con đường. - Marcus Aurelius",
-        "Hạnh phúc của cuộc đời bạn phụ thuộc vào chất lượng suy nghĩ của bạn. - Marcus Aurelius",
-        "Chúng ta đau khổ trong trí tưởng tượng nhiều hơn là trong thực tế. - Seneca",
-        "Không phải vì mọi thứ khó khăn mà chúng ta không dám làm; chính vì chúng ta không dám làm nên mọi thứ mới khó khăn. - Seneca",
-        "Sự giản dị là đỉnh cao của sự tinh tế. - Leonardo da Vinci",
-        "Học tập không bao giờ làm cạn kiệt tâm trí. - Leonardo da Vinci",
-
-        // Lãnh đạo, Nghệ thuật & Truyền cảm hứng
-        "Trong cuộc sống, điều quan trọng không phải là bạn sống bao lâu, mà là bạn sống sâu sắc như thế nào. - Ralph Waldo Emerson",
-        "Đừng đi theo lối mòn có sẵn, hãy đi nơi chưa có đường và để lại dấu chân. - Ralph Waldo Emerson",
-        "Thành công không phải là đích đến cuối cùng, thất bại không phải là vực thẳm chết người: lòng can đảm đi tiếp mới là điều quan trọng. - Winston Churchill",
-        "Người bi quan thấy khó khăn trong mọi cơ hội; người lạc quan thấy cơ hội trong mọi khó khăn. - Winston Churchill",
-        "Cách tốt nhất để dự đoán tương lai là tự tay tạo ra nó. - Peter Drucker",
-        "Hãy là sự thay đổi mà bạn muốn thấy ở thế giới này. - Mahatma Gandhi",
-        "Sức mạnh không đến từ thể chất. Nó đến từ ý chí bất khuất. - Mahatma Gandhi",
-        "Mọi thứ đều có vẻ bất khả thi cho đến khi nó được hoàn thành. - Nelson Mandela",
-        "Tôi không bao giờ thua. Hoặc là tôi thắng, hoặc là tôi học được điều gì đó. - Nelson Mandela",
-        "Tương lai thuộc về những ai tin vào vẻ đẹp của giấc mơ mình. - Eleanor Roosevelt",
-        "Không ai có thể làm bạn cảm thấy tự ti nếu không có sự đồng ý của bạn. - Eleanor Roosevelt",
-        "Hãy làm điều bạn có thể, với những gì bạn có, tại nơi bạn đang đứng. - Theodore Roosevelt",
-        "Hãy tin rằng bạn có thể và bạn đã đi được nửa chặng đường. - Theodore Roosevelt",
-        "Kỷ luật là cây cầu nối giữa mục tiêu và thành tựu. - Jim Rohn",
-        "Bạn là trung bình cộng của 5 người bạn dành nhiều thời gian ở bên nhất. - Jim Rohn",
-        "Đừng ước mọi việc dễ dàng hơn, hãy ước bạn giỏi giang hơn. - Jim Rohn",
-        "Nếu muốn đi nhanh, hãy đi một mình. Nếu muốn đi xa, hãy đi cùng nhau. - Tục ngữ châu Phi",
-        "Sự khác biệt giữa người thành công và người khác không phải là thiếu sức mạnh hay kiến thức, mà là thiếu ý chí. - Vince Lombardi",
-        "Đừng để nỗi sợ thua cuộc lớn hơn niềm vui chiến thắng. - Robert Kiyosaki",
-        "Người giàu mua tài sản, người nghèo chỉ có chi phí, tầng lớp trung lưu mua tiêu sản mà họ nghĩ là tài sản. - Robert Kiyosaki",
-        "Đừng đếm từng ngày, hãy làm cho mỗi ngày đều đáng giá. - Muhammad Ali",
-        "Người không đủ can đảm chấp nhận rủi ro sẽ không đạt được gì trong cuộc sống. - Muhammad Ali",
-        "Hãy sống như thể bạn sẽ chết vào ngày mai. Hãy học như thể bạn sẽ sống mãi mãi. - Mahatma Gandhi",
-        "Ánh sáng chỉ có thể chiếu vào qua những vết nứt. - Leonard Cohen"
-    ];
-    var danhNgonHomNay = danhSachDanhNhan[(soNgayTrongNam + 17) % danhSachDanhNhan.length];
     // Full Event 12 tháng + Sinh nhật 14/1 cho caption "dgb"
     var now = new Date();
     var month = now.getMonth() + 1; // 1 - 12
     var day = now.getDate();
     var dayOfWeek = now.getDay(); // 0: Chủ nhật, 4: Thứ Năm
     var weekOfMonth = Math.ceil(day / 7);
-
-    // Tạo ngày tháng tiếng Anh tự động (ví dụ: 4th December 2026)
-    var tenThangTiengAnh = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-    ];
-    var hauToNgay = "th";
-    if (day % 10 === 1 && day !== 11) { hauToNgay = "st"; }
-    else if (day % 10 === 2 && day !== 12) { hauToNgay = "nd"; }
-    else if (day % 10 === 3 && day !== 13) { hauToNgay = "rd"; }
-
-    var ngayTiengAnhHomNay = day + hauToNgay + " " + tenThangTiengAnh[now.getMonth()] + " " + now.getFullYear();
     
 
     // Mặc định ngày thường: Gold ánh kim sang trọng
@@ -707,7 +608,7 @@ feature_discovery_popup_config: JSON.stringify({
         timestamp_based_history_fetches: "true",
         get_latest_moment_v2: "true",
         fetch_users_from_cloud_function: "true",
-        refresh_interval: "20",
+        refresh_interval: "60",
         firestore_refresh_v2: "true",
         firestore_refresh_v3: "true",
         keychain_access_retries: "true",
@@ -739,13 +640,11 @@ feature_discovery_popup_config: JSON.stringify({
         music_caption_song_preview_enabled: "true",
         link_caption_link_enabled: "true",
         overlay_dynamic_captions: JSON.stringify([
-    "standard", "poll", "color_palette", "review", "music", "location",
-    "weather", "time", "streak", "star_sign", "party_time", "locket_count",
-    "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026",
-    "quote", "breaking_news"
-]),
-        overlay_items: JSON.stringify([ 
-   {
+            "standard", "poll", "color_palette", "review", "music", "location",
+            "weather", "time", "streak", "star_sign", "party_time", "locket_count",
+            "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
+        ]),
+        overlay_items: JSON.stringify([ {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
                     {
@@ -768,18 +667,6 @@ feature_discovery_popup_config: JSON.stringify({
                             icon: { data: "📜", type: "emoji" },
                             max_lines: 2,
                             text: trietLyHomNay,
-                            text_color: "#F8FAFC",
-                            type: "static_content"
-                        }
-                    },
-                    {
-                        overlay_id: "caption:danh_ngon_moi_ngay",
-                        source: "remote",
-                        caption: {
-                            background: { colors: ["#0F172A", "#1E3A8A", "#3B82F6"] },
-                            icon: { data: "💡", type: "emoji" },
-                            max_lines: 2,
-                            text: danhNgonHomNay,
                             text_color: "#F8FAFC",
                             type: "static_content"
                         }
@@ -832,21 +719,6 @@ feature_discovery_popup_config: JSON.stringify({
             {
                 section: "🎨 Decorative by bao",
                 items: [ 
-                    {
-                        overlay_id: "caption:english_date_weather",
-                        source: "remote",
-                        caption: {
-                            background: {
-                                image: { type: "image", data: "cloud_cover", source: "local" },
-                                colors: ["#3A506B", "#5C768D", "#1C2541"]
-                            },
-                            icon: { type: "sf_symbol", data: "cloud.sun.fill", color: "#FFE066" },
-                            max_lines: 1,
-                            text: ngayTiengAnhHomNay,
-                            text_color: "#FFFFFF",
-                            type: "static_content"
-                        }
-                    },
                     { overlay_id: "caption:dgb_event", source: "remote", caption: { background: { colors: styleDgb.colors }, icon: { data: styleDgb.iconData, type: styleDgb.iconType }, max_lines: 1, text: "dgb", text_color: styleDgb.textColor, type: "static_content" } },
                     { overlay_id: "caption:bao", source: "remote", caption: { background: { colors: ["#B8E7FF", "#A8F5D0", "#DCCBFF"] }, icon: { data: "tortoise.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "bao", text_color: "#183153", type: "static_content" } },
                     { overlay_id: "caption:cu", source: "remote", caption: { background: { colors: ["#FFD6A5", "#FFF1A8", "#FFC4D6"] }, max_lines: 1, text: "Cu 🐎", text_color: "#633B24", type: "static_content" } },
