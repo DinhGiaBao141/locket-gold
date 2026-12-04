@@ -401,17 +401,21 @@ feature_discovery_popup_config: JSON.stringify({
     // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY
     // ============================================================
     Object.assign(obj.entries, {
-        camera: JSON.stringify({
+            camera: JSON.stringify({
             gold_max_duration: 60.0,
             goldMaxDuration: 60.0,
             max_duration: 60.0,
             maxDuration: 60.0,
+            video_max_duration: 60.0,
+            videoMaxDuration: 60.0,
             ultra_wide: true,
             ultraWide: true,
             volume_button: true,
             volumeButton: true,
             flash_button: true,
             telephoto: true,
+            max_zoom_factor: 10.0,
+            maxZoomFactor: 10.0,
             srgb: true,
             lanczos: true,
             quality_mbps: 0.6,
