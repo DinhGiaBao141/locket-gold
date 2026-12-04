@@ -103,9 +103,8 @@ if (ua.toLowerCase().includes("locket")) {
         "Đừng để nước đến chân mới nhảy, hãy tập bơi từ bây giờ"
     ];
 
-    // Mốc thời gian đổi mỗi 30 giây (30.000 ms)
-    var khung30Giay = Math.floor(Date.now() / 30000);
-    var indexTrend = (khung30Giay + Math.floor(Math.random() * danhSachTrend30s.length)) % danhSachTrend30s.length;
+// Dùng chung mốc 20 giây đã khai báo ở đầu file
+    var indexTrend = (khung20Giay + Math.floor(Math.random() * danhSachTrend30s.length)) % danhSachTrend30s.length;
     var cauTrendNgauNhien = danhSachTrend30s[indexTrend];
 
     var danhSachTrietLyNgay = [
