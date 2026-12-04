@@ -1,21 +1,18 @@
-#!name=Locket Custom (@bao)
-#!desc=Module cho Shadowrocket trỏ trực tiếp tới 4 script trên GitHub
-
-[Rule]
-FINAL,DIRECT
+#!name=Locket Gold by bao
+#!desc=Mở khóa Locket Gold, Filter, Caption Hot Trend & Xúc Xắc Random (@dgb)
+#!url=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/Locket_bao.sgmodule
 
 [Script]
-# 1. Xoá / ghi đè header request (RevenueCat ETag)
-Locket_Delete_Header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/,requires-body=0,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/deleteHeader_2.js
+Locket_DeleteHeader = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),requires-body=false,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/deleteHeader_2.js
 
-# 2. Ép vùng US cho Firebase Remote Config (request)
-Locket_RC_US = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.*:fetch,requires-body=1,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/Locket_rc_us_2.js
+Locket_Gold = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers\/[^\/]+)$,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/locket_bao_2.js
 
-# 3. Can thiệp response subscription / entitlements
-Locket_Sub_Bao = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/v1\/subscribers\/,requires-body=1,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/locket_bao.js
+Locket_RC_US = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/Locket_rc_us_2.js
 
-# 4. Can thiệp response config / entries cho Locket
-Locket_Unlocked_Config = type=http-response,pattern=^https?:\/\/.*,requires-body=1,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/locket_unlocked.js
+Locket_Unlocked = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/locket_unlocked_2.js
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com
+```[cite: 17]
+
+Sau khi lưu file này trên GitHub, mở **Shadowrocket** $\rightarrow$ **Cấu hình** $\rightarrow$ **Modules** $\rightarrow$ bấm làm mới (mũi tên xoay tròn), tắt bật lại **Kết nối** ở tab **Nhà**, rồi vuốt tắt hẳn **Locket** mở lại[cite: 8, 14].
