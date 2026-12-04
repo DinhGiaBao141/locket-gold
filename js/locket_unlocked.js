@@ -262,7 +262,7 @@ var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
     });
 
     // ============================================================
-    // 6. WIDGET, THÔNG BÁO & GIAO DIỆN (JOURNAL / PROFILE)
+// 6. WIDGET, THÔNG BÁO & GIAO DIỆN (JOURNAL / PROFILE)
     // ============================================================
     Object.assign(obj.entries, {
         widget_frame_event_max_images: "5",
