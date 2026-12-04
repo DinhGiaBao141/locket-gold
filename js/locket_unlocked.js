@@ -1,5 +1,3 @@
-
-
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = JSON.parse($response.body);
 
@@ -681,7 +679,7 @@ feature_discovery_popup_config: JSON.stringify({
         ]),
         overlay_items: JSON.stringify([  
             {
-                section: "💼 Danh ngôn Doanh nhân & Vĩ nhân",
+                section: "💼 Danh ngôn Mỗi Ngày",
                 items: [
                     {
                         overlay_id: "caption:quote_hom_nay",
@@ -694,7 +692,9 @@ feature_discovery_popup_config: JSON.stringify({
                             text_color: "#F8FAFC",
                             type: "static_content"
                         }
-                    },
+                    }
+                ]
+            },
                     ...danhSachDanhNhan.map(function (cauNoi, idx) {
                         var bangMau = [
                             ["#18181B", "#3F3F46", "#71717A"],
