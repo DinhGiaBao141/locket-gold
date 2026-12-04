@@ -15,12 +15,3 @@ Locket_Unlocked = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.g
 ^https:\/\/firebaseremoteconfig\.googleapis\.com\/ header-del If-Modified-Since
 [MITM]
 hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com
-```[cite: 19]
-
-### Kiểm tra nhanh phần trỏ và áp dụng
-
-* **Tên file & chữ hoa/thường:** Đối chiếu với cây thư mục trong ảnh, cả 4 tên `deleteHeader.js`, `locket_bao.js`, `Locket_rc_us.js`, `locket_unlocked.js` đều nằm trong `js/` trên nhánh `main` của `DinhGiaBao141/locket-gold`[cite: 19].
-* **Phần `[MITM]`:** Giữ nguyên `hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com` để ghép tiếp vào danh sách hostname của cấu hình đang dùng[cite: 3].
-* **Cập nhật trên máy:** Sau khi lưu file trên GitHub, mở **Shadowrocket** $\rightarrow$ **Cấu hình** $\rightarrow$ **Modules** $\rightarrow$ bấm mũi tên xoay tròn làm mới, sau đó tắt bật lại **Kết nối** ở tab **Nhà** và vuốt tắt hẳn **Locket** mở lại[cite: 5, 6].
-
-Phần trỏ đường dẫn có còn cần chỉnh thêm gì nữa không, hay bạn muốn kiểm tra tiếp khi áp dụng bản này?
