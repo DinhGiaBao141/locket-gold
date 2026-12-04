@@ -744,7 +744,8 @@ feature_discovery_popup_config: JSON.stringify({
     "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026",
     "quote", "breaking_news"
 ]),
-        overlay_items: JSON.stringify([ {
+        overlay_items: JSON.stringify([ 
+   {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
                     {
@@ -770,10 +771,8 @@ feature_discovery_popup_config: JSON.stringify({
                             text_color: "#F8FAFC",
                             type: "static_content"
                         }
-                    }
-                ]
-            },
-                                       {
+                    },
+                    {
                         overlay_id: "caption:danh_ngon_moi_ngay",
                         source: "remote",
                         caption: {
@@ -784,7 +783,9 @@ feature_discovery_popup_config: JSON.stringify({
                             text_color: "#F8FAFC",
                             type: "static_content"
                         }
-                    },
+                    }
+                ]
+            },
             {
                 section: "🎨 General",
                 items: [
