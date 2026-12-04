@@ -17,6 +17,119 @@ var matXucXac = [
     "🎲 Xúc xắc: 6 nút (Quý nhân phù trợ)"
 ];
 var ketQuaXucXac = matXucXac[Math.floor(Math.random() * matXucXac.length)];
+    // Full Event 12 tháng + Sinh nhật 14/1 cho caption "dgb"
+    var now = new Date();
+    var month = now.getMonth() + 1; // 1 - 12
+    var day = now.getDate();
+    var dayOfWeek = now.getDay(); // 0: Chủ nhật, 4: Thứ Năm
+    var weekOfMonth = Math.ceil(day / 7);
+
+    // Mặc định ngày thường: Gold ánh kim sang trọng
+    var styleDgb = {
+        colors: ["#BF953F", "#FCF6BA", "#AA771C"],
+        iconData: "👑",
+        iconType: "emoji",
+        textColor: "#2B1B00"
+    };
+
+    // --- THÁNG 1 ---
+    if (month === 1 && day === 1) {
+        styleDgb = { colors: ["#800F2F", "#D90429", "#FFB703"], iconData: "🎆", iconType: "emoji", textColor: "#FFF8D6" };
+    } else if (month === 1 && day === 9) {
+        styleDgb = { colors: ["#00509D", "#0077B6", "#90E0EF"], iconData: "🎓", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 1 && day === 14) {
+        styleDgb = { colors: ["#5A189A", "#FF4D6D", "#FFD166"], iconData: "🎂", iconType: "emoji", textColor: "#FFFFFF" };
+    }
+    // --- THÁNG 2 ---
+    else if (month === 2 && day === 3) {
+        styleDgb = { colors: ["#9E001A", "#DA251D", "#FFD166"], iconData: "🚩", iconType: "emoji", textColor: "#FFF8D6" };
+    } else if (month === 2 && day === 14) {
+        styleDgb = { colors: ["#C9184A", "#FF758F", "#FFE5EC"], iconData: "💘", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 2 && day === 27) {
+        styleDgb = { colors: ["#006D77", "#2A9D8F", "#E9F5F3"], iconData: "🩺", iconType: "emoji", textColor: "#FFFFFF" };
+    }
+    // --- THÁNG 3 ---
+    else if (month === 3 && day === 8) {
+        styleDgb = { colors: ["#7209B7", "#F72585", "#FFB3C6"], iconData: "🌷", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 3 && day === 20) {
+        styleDgb = { colors: ["#F77F00", "#FCBF49", "#FFF3B0"], iconData: "☀️", iconType: "emoji", textColor: "#3A2200" };
+    } else if (month === 3 && day === 26) {
+        styleDgb = { colors: ["#023E8A", "#0096C7", "#FFD166"], iconData: "🔥", iconType: "emoji", textColor: "#FFFFFF" };
+    }
+    // --- THÁNG 4 ---
+    else if (month === 4 && day === 1) {
+        styleDgb = { colors: ["#5E2BFF", "#FF5400", "#FFBD00"], iconData: "🤡", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 4 && day === 10) {
+        styleDgb = { colors: ["#7F2A1E", "#C85A32", "#F6D58E"], iconData: "🏯", iconType: "emoji", textColor: "#FFF9E6" };
+    } else if (month === 4 && day === 22) {
+        styleDgb = { colors: ["#1B4332", "#2D6A4F", "#74C69D"], iconData: "🌍", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 4 && day === 30) {
+        styleDgb = { colors: ["#9E001A", "#DA251D", "#FFD166"], iconData: "⭐", iconType: "emoji", textColor: "#FFF8D6" };
+    }
+    // --- THÁNG 5 ---
+    else if (month === 5 && day === 1) {
+        styleDgb = { colors: ["#A40606", "#E63946", "#FFB703"], iconData: "🛠️", iconType: "emoji", textColor: "#FFF8D6" };
+    } else if (month === 5 && day === 7) {
+        styleDgb = { colors: ["#2B4C3B", "#B5171E", "#FFD166"], iconData: "🏔️", iconType: "emoji", textColor: "#FFF8D6" };
+    } else if (month === 5 && day === 19) {
+        styleDgb = { colors: ["#B5171E", "#E05780", "#FFD166"], iconData: "🪷", iconType: "emoji", textColor: "#FFF8D6" };
+    } else if (month === 5 && dayOfWeek === 0 && weekOfMonth === 2) {
+        styleDgb = { colors: ["#E05780", "#FF9EBB", "#FFF0F5"], iconData: "💐", iconType: "emoji", textColor: "#FFFFFF" };
+    }
+    // --- THÁNG 6 ---
+    else if (month === 6 && day === 1) {
+        styleDgb = { colors: ["#00B4D8", "#FFD166", "#FF758F"], iconData: "🧸", iconType: "emoji", textColor: "#1D1E2C" };
+    } else if (month === 6 && day === 21) {
+        styleDgb = { colors: ["#0077B6", "#F77F00", "#FCBF49"], iconData: "☀️", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 6 && day === 28) {
+        styleDgb = { colors: ["#D96B43", "#F4A261", "#FFF1DC"], iconData: "🏡", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 6 && dayOfWeek === 0 && weekOfMonth === 3) {
+        styleDgb = { colors: ["#1D3557", "#457B9D", "#A8DADC"], iconData: "👔", iconType: "emoji", textColor: "#FFFFFF" };
+    }
+    // --- THÁNG 7 ---
+    else if (month === 7 && day === 27) {
+        styleDgb = { colors: ["#1D2D44", "#7F1D1D", "#FBBF24"], iconData: "🕯️", iconType: "emoji", textColor: "#FEF3C7" };
+    }
+    // --- THÁNG 8 ---
+    else if (month === 8 && day === 19) {
+        styleDgb = { colors: ["#800F2F", "#DA251D", "#FFD166"], iconData: "🚩", iconType: "emoji", textColor: "#FFF8D6" };
+    }
+    // --- THÁNG 9 ---
+    else if (month === 9 && day === 2) {
+        styleDgb = { colors: ["#800F2F", "#D90429", "#FFC300"], iconData: "🇻🇳", iconType: "emoji", textColor: "#FFF8D6" };
+    } else if (month === 9 && day >= 10 && day <= 22) {
+        styleDgb = { colors: ["#241744", "#F4A261", "#FFE66D"], iconData: "🌕", iconType: "emoji", textColor: "#FFFDF5" };
+    }
+    // --- THÁNG 10 ---
+    else if (month === 10 && day === 10) {
+        styleDgb = { colors: ["#780000", "#0081A7", "#FDFCDC"], iconData: "🕊️", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 10 && day === 20) {
+        styleDgb = { colors: ["#B5179E", "#F72585", "#FFC2D1"], iconData: "🌹", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 10 && day >= 25 && day <= 31) {
+        styleDgb = { colors: ["#160B24", "#7B2CBF", "#FF6D00"], iconData: "🎃", iconType: "emoji", textColor: "#FFE5B4" };
+    }
+    // --- THÁNG 11 ---
+    else if (month === 11 && day === 11) {
+        styleDgb = { colors: ["#C9184A", "#FF5400", "#FFB703"], iconData: "🛍️", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 11 && day === 20) {
+        styleDgb = { colors: ["#0F4C81", "#2A9D8F", "#F4D35E"], iconData: "📚", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 11 && dayOfWeek === 4 && weekOfMonth === 4) {
+        styleDgb = { colors: ["#6F2C10", "#C85A17", "#F4A261"], iconData: "🦃", iconType: "emoji", textColor: "#FFF3DC" };
+    }
+    // --- THÁNG 12 ---
+    else if (month === 12 && day >= 1 && day <= 26) {
+        styleDgb = { colors: ["#0B3C5D", "#1D70B8", "#DCEEFF"], iconData: "🎄", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month === 12 && day >= 27) {
+        styleDgb = { colors: ["#9E001A", "#E63946", "#FFB703"], iconData: "🎆", iconType: "emoji", textColor: "#FFF8D6" };
+    }
+    // --- PHÂN MÙA CHUNG KHI KHÔNG CÓ NGÀY LỄ CỤ THỂ ---
+    else if (month >= 3 && month <= 5) {
+        styleDgb = { colors: ["#2D6A4F", "#74C69D", "#F8EDEB"], iconData: "🌸", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month >= 6 && month <= 8) {
+        styleDgb = { colors: ["#0077B6", "#00B4D8", "#FFD166"], iconData: "🏖️", iconType: "emoji", textColor: "#FFFFFF" };
+    } else if (month >= 9 && month <= 11) {
+        styleDgb = { colors: ["#9C4221", "#DD6B20", "#FBD38D"], iconData: "🍂", iconType: "emoji", textColor: "#FFFDF7" };
+    }
 
     // ============================================================
 // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
