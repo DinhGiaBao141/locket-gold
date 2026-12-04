@@ -1,36 +1,21 @@
-#!name=Locket Gold by bao
-#!desc=LOCKET GOLD (@dgb)
-#!url=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/Locket_bao.sgmodule
+#!name=Locket Custom (@bao)
+#!desc=Module cho Shadowrocket trỏ trực tiếp tới 4 script trên GitHub
+
+[Rule]
+FINAL,DIRECT
 
 [Script]
-Locket_DeleteHeader = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),requires-body=false,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/deleteHeader_2.js
+# 1. Xoá / ghi đè header request (RevenueCat ETag)
+Locket_Delete_Header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/,requires-body=0,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/deleteHeader_2.js
 
-Locket_Gold = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers\/[^\/]+)$,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/locket_bao_2.js
+# 2. Ép vùng US cho Firebase Remote Config (request)
+Locket_RC_US = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.*:fetch,requires-body=1,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/Locket_rc_us_2.js
 
-Locket_RC_US = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/Locket_rc_us_2.js
+# 3. Can thiệp response subscription / entitlements
+Locket_Sub_Bao = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/v1\/subscribers\/,requires-body=1,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/locket_bao.js
 
-Locket_Unlocked = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/locket_unlocked_2.js
+# 4. Can thiệp response config / entries cho Locket
+Locket_Unlocked_Config = type=http-response,pattern=^https?:\/\/.*,requires-body=1,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/locket_unlocked.js
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com
-```[cite: 22, 23, 24, 25, 26]
-
-<Steps>
-  <Step subtitle="Đảm bảo 4 file js trong thư mục js/ đúng tên _2.js" title="Lưu đè Locket_bao.sgmodule trên GitHub">
-    Mở file `Locket_bao.sgmodule` trong kho `DinhGiaBao141/locket-gold` trên GitHub, chọn tất cả, dán khối mã ở trên vào và bấm **Commit changes**[cite: 22]. Kiểm tra thư mục `js/` có đủ 4 file: `deleteHeader_2.js`, `locket_bao_2.js`, `Locket_rc_us_2.js`, `locket_unlocked_2.js`[cite: 23, 24, 25, 26].
-    *Verification:* Truy cập link `raw.githubusercontent.com` của từng file trên trình duyệt thấy hiển thị nội dung mã, không báo `404`.
-  </Step>
-  <Step subtitle="Ép tải lại toàn bộ script mới từ GitHub" title="Cập nhật Module và khởi động lại kết nối trên Shadowrocket">
-    Mở **Shadowrocket** $\rightarrow$ **Cấu hình** $\rightarrow$ **Modules** $\rightarrow$ bấm nút làm mới (mũi tên xoay tròn) để nạp lại module[cite: 18, 19]. Sau đó vào **Nhà**, gạt tắt **Kết nối** rồi bật lại[cite: 20].
-    *Verification:* Biểu tượng VPN xuất hiện trên thanh trạng thái và trạng thái kết nối trong tab **Nhà** bật xanh[cite: 20].
-  </Step>
-  <Step subtitle="Đọc cấu hình mới sau khi đổi module" title="Khởi động lại hẳn ứng dụng Locket">
-    Vuốt tắt hẳn ứng dụng **Locket** khỏi đa nhiệm rồi mở lại, kiểm tra huy hiệu Gold trên trang cá nhân và mở mục **Chú thích** xem có nhóm **🎲 Câu Trend & Ca Dao Mỗi Ngày** chưa[cite: 26].
-    *Verification:* Hiển thị huy hiệu Gold và/hoặc danh sách caption mới trong Locket.
-  </Step>
-</Steps>
-
-<ElicitationsGroup message="Nếu đã dán bản sửa này mà mở Locket vẫn chưa lên:">
-  <Elicitation label="Báo lỗi 404 khi tải file" query="Mình bấm làm mới module trên Shadowrocket nhưng báo lỗi không tải được file js từ GitHub."/>
-  <Elicitation label="Đã cập nhật nhưng chưa lên" query="Mình đã commit bản sgmodule mới, làm mới module và mở lại Locket nhưng vẫn chưa lên Gold và caption mới."/>
-</ElicitationsGroup>
