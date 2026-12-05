@@ -781,26 +781,27 @@ feature_discovery_popup_config: JSON.stringify({
                     { overlay_id: "caption:strangers", source: "remote", alt_text: "Người lạ", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_views.png", source: "url" }, colors: ["#1C1C1E", "#2C2C2E"] }, icon: { data: "eye.fill", type: "sf_symbol", color: "#0A84FF" }, max_lines: 1, text: "Người lạ", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:genz_flex", source: "remote", alt_text: "Mood: Chill", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_widgets.png", source: "url" }, colors: ["#FF9A9E", "#FECFEF"] }, icon: { data: "camera.fill", type: "sf_symbol", color: "#FF007F" }, max_lines: 1, text: "Mood: Chill 💅", text_color: "#FFFFFF", type: "static_content" } },
                 ]
-            }, {
-  section: "PremierLeague",
+            }, 
+{
+  section: "Football",
   items: [
     {
-      overlay_id: "caption:epl_mu",
+      overlay_id: "caption:fb_mu",
       source: "remote",
       caption: {
-        background: { colors: ["#DA291C", "#991B1B"] },
-        icon: { data: "😈", type: "emoji" },
+        background: { colors: ["#DA291C", "#7F1D1D"] },
+        icon: { data: "👹", type: "emoji" },
         max_lines: 1,
-        text: "Quỷ Đỏ 😈",
+        text: "Quỷ Đỏ 👹",
         text_color: "#FFFFFF",
         type: "static_content"
       }
     },
     {
-      overlay_id: "caption:epl_arsenal",
+      overlay_id: "caption:fb_arsenal",
       source: "remote",
       caption: {
-        background: { colors: ["#EF0107", "#9C824A"] },
+        background: { colors: ["#EF0107", "#7C2D12"] },
         icon: { data: "🔫", type: "emoji" },
         max_lines: 1,
         text: "Pháo Thủ 🔫",
@@ -809,10 +810,10 @@ feature_discovery_popup_config: JSON.stringify({
       }
     },
     {
-      overlay_id: "caption:epl_liverpool",
+      overlay_id: "caption:fb_liverpool",
       source: "remote",
       caption: {
-        background: { colors: ["#C8102E", "#00B2A9"] },
+        background: { colors: ["#C8102E", "#0F766E"] },
         icon: { data: "🔴", type: "emoji" },
         max_lines: 1,
         text: "Lữ Đoàn Đỏ 🔴",
@@ -821,10 +822,10 @@ feature_discovery_popup_config: JSON.stringify({
       }
     },
     {
-      overlay_id: "caption:epl_chelsea",
+      overlay_id: "caption:fb_chelsea",
       source: "remote",
       caption: {
-        background: { colors: ["#034694", "#1D4ED8"] },
+        background: { colors: ["#034694", "#1E3A8A"] },
         icon: { data: "💙", type: "emoji" },
         max_lines: 1,
         text: "The Blues 💙",
@@ -833,10 +834,10 @@ feature_discovery_popup_config: JSON.stringify({
       }
     },
     {
-      overlay_id: "caption:epl_mancity",
+      overlay_id: "caption:fb_mancity",
       source: "remote",
       caption: {
-        background: { colors: ["#6CABDD", "#1C2C5B"] },
+        background: { colors: ["#38BDF8", "#0F294A"] },
         icon: { data: "🩵", type: "emoji" },
         max_lines: 1,
         text: "The Citizens 🩵",
@@ -845,13 +846,157 @@ feature_discovery_popup_config: JSON.stringify({
       }
     },
     {
-      overlay_id: "caption:epl_tottenham",
+      overlay_id: "caption:fb_tottenham",
       source: "remote",
       caption: {
-        background: { colors: ["#132257", "#475569"] },
+        background: { colors: ["#132257", "#334155"] },
         icon: { data: "🐓", type: "emoji" },
         max_lines: 1,
         text: "Gà Trống 🐓",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_realmadrid",
+      source: "remote",
+      caption: {
+        background: { colors: ["#D4AF37", "#1E293B"] },
+        icon: { data: "👑", type: "emoji" },
+        max_lines: 1,
+        text: "Kền Kền Trắng 👑",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_barca",
+      source: "remote",
+      caption: {
+        background: { colors: ["#A50044", "#004D98"] },
+        icon: { data: "🧑‍🧹", type: "emoji" },
+        max_lines: 1,
+        text: "Culis 🧑‍🧹",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_acmilan",
+      source: "remote",
+      caption: {
+        background: { colors: ["#E11D48", "#111111"] },
+        icon: { data: "👹", type: "emoji" },
+        max_lines: 1,
+        text: "Rossoneri 👹",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_juventus",
+      source: "remote",
+      caption: {
+        background: { colors: ["#18181B", "#52525B"] },
+        icon: { data: "🦓", type: "emoji" },
+        max_lines: 1,
+        text: "Bà Đầm Già 🦓",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_inter",
+      source: "remote",
+      caption: {
+        background: { colors: ["#0284C7", "#0F172A"] },
+        icon: { data: "⚡", type: "emoji" },
+        max_lines: 1,
+        text: "Nerazzurri ⚡",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_bayern",
+      source: "remote",
+      caption: {
+        background: { colors: ["#DC052D", "#1E3A8A"] },
+        icon: { data: "🦁", type: "emoji" },
+        max_lines: 1,
+        text: "Hùm Xám 🦁",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_psg",
+      source: "remote",
+      caption: {
+        background: { colors: ["#004170", "#B91C1C"] },
+        icon: { data: "🗼", type: "emoji" },
+        max_lines: 1,
+        text: "Les Parisiens 🗼",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_ronaldo",
+      source: "remote",
+      caption: {
+        background: { colors: ["#DC2626", "#111111"] },
+        icon: { data: "🐐", type: "emoji" },
+        max_lines: 1,
+        text: "CR7 🐐",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_derby_man",
+      source: "remote",
+      caption: {
+        background: { colors: ["#DC2626", "#0284C7"] },
+        icon: { data: "🔥", type: "emoji" },
+        max_lines: 1,
+        text: "Derby Manchester 🔥",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_el_clasico",
+      source: "remote",
+      caption: {
+        background: { colors: ["#F59E0B", "#9D174D"] },
+        icon: { data: "⚔️", type: "emoji" },
+        max_lines: 1,
+        text: "El Clásico ⚔️",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_derby_milan",
+      source: "remote",
+      caption: {
+        background: { colors: ["#EF4444", "#1D4ED8"] },
+        icon: { data: "👹", type: "emoji" },
+        max_lines: 1,
+        text: "Derby della Madonnina 👹",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:fb_derby_madrid",
+      source: "remote",
+      caption: {
+        background: { colors: ["#EAB308", "#B91C1C"] },
+        icon: { data: "🔥", type: "emoji" },
+        max_lines: 1,
+        text: "Derby Madrid 🔥",
         text_color: "#FFFFFF",
         type: "static_content"
       }
