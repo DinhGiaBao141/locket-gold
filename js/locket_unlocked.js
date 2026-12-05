@@ -1,7 +1,12 @@
-var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
-var obj = JSON.parse($response.body);
+if (!$response || !$response.body) { $done({}); }
+var obj;
+try {
+    obj = JSON.parse($response.body);
+} catch (e) {
+    $done({});
+}
 
-if (ua.toLowerCase().includes("locket")) {
+if (obj && typeof obj === "object") {
     obj.Attention = "Chuc mung thang lon!";
     obj.state = "UPDATE";
     obj.entries = obj.entries || {};
