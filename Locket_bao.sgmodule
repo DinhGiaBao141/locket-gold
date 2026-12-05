@@ -15,7 +15,6 @@ AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)
 ^https:\/\/firebaseremoteconfig\.googleapis\.com\/ header-del x-goog-if-none-match
 
 [Url Rewrite]
-^https:\/\/api\.locketcamera\.com\/generateFilteredImage 'https://camtu-photobooth.nlctu9305.workers.dev/generateFilteredImage' 307
 ^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$ 'https://camtu-photobooth.nlctu9305.workers.dev/generateCaption' 307
 
 [Script]
