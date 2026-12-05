@@ -9,14 +9,14 @@ AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP),(DEST-P
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Header Rewrite]
-^https?://api\.(revenuecat|rc-backup)\.com/.+/(receipts|subscribers/?(.*?)*)$ header-del x-revenuecat-etag
-^https?://api\.(revenuecat|rc-backup)\.com/.+/(receipts|subscribers/?(.*?)*)$ header-del X-RevenueCat-ETag
+^https?://api\.(revenuecat|rc-backup)\.com/v1/(receipts|subscribers/[^/?#]+)(?:\?.*)?$ header-del x-revenuecat-etag
+^https?://api\.(revenuecat|rc-backup)\.com/v1/(receipts|subscribers/[^/?#]+)(?:\?.*)?$ header-del X-RevenueCat-ETag
 ^https?://firebaseremoteconfig\.googleapis\.com/.+ header-del if-none-match
 ^https?://firebaseremoteconfig\.googleapis\.com/.+ header-del x-goog-if-none-match
 
 [Script]
-deleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers\/?(.*?)*$), script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/deleteHeader.js, timeout=60
-locket_gold = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers\/?(.*?)*$), script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/locket_bao.js, requires-body=true, max-size=-1, timeout=60
+deleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(receipts|subscribers\/[^/?#]+)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/deleteHeader.js, timeout=60
+locket_gold = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(receipts|subscribers\/[^/?#]+)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/locket_bao.js, requires-body=true, max-size=-1, timeout=60
 locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/Locket_rc_us.js, requires-body=true, timeout=60
 locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/locket_unlocked.js, requires-body=true, max-size=-1, timeout=60
 locket_captions = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$, script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/Locket_Captions.js, requires-body=true, max-size=-1, timeout=35
