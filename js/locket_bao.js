@@ -15,51 +15,48 @@ if (!$response || !$response.body) {
     if (obj && typeof obj === "object") {
         obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
 
-        var FAR_FUTURE = "9999-01-09T10:10:14Z";
-        var PAST = "2005-01-09T10:10:14Z";
+        var FAR_FUTURE = "9999-12-31T23:59:59Z";
+        var PAST = "2024-01-01T00:00:00Z";
+        var goldProduct = "locket_1600_1y";
 
-        function makeSub(productId, priceAmount, priceCurrency) {
-            return {
-                auto_resume_date: null,
-                display_name: productId,
-                is_sandbox: true,
-                ownership_type: "PURCHASED",
-                billing_issues_detected_at: null,
-                management_url: "https://apps.apple.com/account/subscriptions",
-                period_type: "normal",
-                price: {
-                    amount: priceAmount,
-                    currency: priceCurrency
-                },
-                expires_date: FAR_FUTURE,
-                grace_period_expires_date: null,
-                refunded_at: null,
-                unsubscribe_detected_at: null,
-                original_purchase_date: PAST,
-                purchase_date: PAST,
-                store: "app_store",
-                store_transaction_id: "2000001108724193"
-            };
-        }
+        var subData = {
+            auto_resume_date: null,
+            billing_issues_detected_at: null,
+            expires_date: FAR_FUTURE,
+            grace_period_expires_date: null,
+            is_sandbox: false,
+            management_url: "https://apps.apple.com/account/subscriptions",
+            original_purchase_date: PAST,
+            ownership_type: "PURCHASED",
+            period_type: "normal",
+            purchase_date: PAST,
+            refunded_at: null,
+            store: "app_store",
+            store_transaction_id: "2000001108724193",
+            unsubscribe_detected_at: null
+        };
 
-        function makeEnt(productId) {
-            return {
-                grace_period_expires_date: null,
-                purchase_date: PAST,
-                product_identifier: productId,
-                expires_date: FAR_FUTURE
-            };
-        }
+        var entData = {
+            expires_date: FAR_FUTURE,
+            grace_period_expires_date: null,
+            product_identifier: goldProduct,
+            purchase_date: PAST
+        };
 
+        obj.request_date = obj.request_date || new Date().toISOString();
+        obj.request_date_ms = obj.request_date_ms || Date.now();
         obj.subscriber = obj.subscriber || {};
+        obj.subscriber.first_seen = obj.subscriber.first_seen || PAST;
+        obj.subscriber.last_seen = obj.subscriber.last_seen || new Date().toISOString();
         obj.subscriber.original_app_user_id = obj.subscriber.original_app_user_id || "$RCAnonymousID:dgb141";
+        obj.subscriber.other_purchases = obj.subscriber.other_purchases || {};
+        obj.subscriber.non_subscriptions = obj.subscriber.non_subscriptions || {};
         obj.subscriber.subscriptions = obj.subscriber.subscriptions || {};
         obj.subscriber.entitlements = obj.subscriber.entitlements || {};
 
-        var goldProduct = "locket_1600_1y";
-        obj.subscriber.subscriptions[goldProduct] = makeSub(goldProduct, 399000.0, "VND");
-        obj.subscriber.entitlements["Gold"] = makeEnt(goldProduct);
-        obj.subscriber.entitlements["gold"] = makeEnt(goldProduct);
+        obj.subscriber.subscriptions[goldProduct] = subData;
+        obj.subscriber.entitlements["Gold"] = entData;
+        obj.subscriber.entitlements["gold"] = entData;
 
         try {
             $done({
