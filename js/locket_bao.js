@@ -52,16 +52,22 @@ if (!$response || !$response.body) {
         }
 
         obj.subscriber = obj.subscriber || {};
+        obj.subscriber.original_app_user_id = obj.subscriber.original_app_user_id || "$RCAnonymousID:dgb141";
         obj.subscriber.subscriptions = obj.subscriber.subscriptions || {};
         obj.subscriber.entitlements = obj.subscriber.entitlements || {};
 
         var goldProduct = "locket_1600_1y";
         obj.subscriber.subscriptions[goldProduct] = makeSub(goldProduct, 399000.0, "VND");
         obj.subscriber.entitlements["Gold"] = makeEnt(goldProduct);
+        obj.subscriber.entitlements["gold"] = makeEnt(goldProduct);
 
-        $done({
-            body: JSON.stringify(obj)
-        });
+        try {
+            $done({
+                body: JSON.stringify(obj)
+            });
+        } catch (err) {
+            $done({});
+        }
     } else {
         $done({});
     }
