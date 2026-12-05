@@ -1,4 +1,4 @@
-// Locket_PostOverlay.js — Mặt nạ Spotify
+// Locket_PostOverlay.js — Mặt nạ Spotify (@dgb)
 (function () {
   if (!$request || !$request.body) return $done({});
   var body;
@@ -6,11 +6,11 @@
   if (!body || !body.data || !Array.isArray(body.data.overlays)) return $done({});
 
   var SPOTIFY_CUSTOM = {
-    enabled: true,
-    title: "camtu dang nghe =))",
-    artist: ".", 
-    bg: ["#F48FB1FF", "#F06292FF"],
-    textColor: "#FFFFFFE6"
+    enabled: true, // Đổi thành false nếu muốn hiện đúng bài hát thật trên Spotify/Apple Music
+    title: "dgb đang nghe 🎵",
+    artist: "DGB",
+    bg: ["#1F1C18FF", "#8E6E3EFF"],
+    textColor: "#FFFFFFFF"
   };
 
   if (!SPOTIFY_CUSTOM.enabled) return $done({});
