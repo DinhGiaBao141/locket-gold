@@ -1,7 +1,3 @@
-// ========= ID ========= //
-// Locket: Gold
-// @bao
-// ========= Phần cố định ========= //
 if (!$response || !$response.body) {
     $done({});
 } else {
@@ -9,15 +5,27 @@ if (!$response || !$response.body) {
     try {
         obj = JSON.parse($response.body);
     } catch (e) {
-        obj = null;
+        $done({});
+        return;
     }
 
     if (obj && typeof obj === "object") {
-        obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
-
         var FAR_FUTURE = "9999-12-31T23:59:59Z";
         var PAST = "2024-01-01T00:00:00Z";
         var goldProduct = "locket_1600_1y";
+
+        obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
+        obj.request_date = obj.request_date || new Date().toISOString();
+        obj.request_date_ms = obj.request_date_ms || Date.now();
+
+        obj.subscriber = obj.subscriber || {};
+        obj.subscriber.first_seen = obj.subscriber.first_seen || PAST;
+        obj.subscriber.last_seen = obj.subscriber.last_seen || new Date().toISOString();
+        obj.subscriber.original_app_user_id = obj.subscriber.original_app_user_id || "$RCAnonymousID:dgb141";
+        obj.subscriber.other_purchases = obj.subscriber.other_purchases || {};
+        obj.subscriber.non_subscriptions = obj.subscriber.non_subscriptions || {};
+        obj.subscriber.subscriptions = obj.subscriber.subscriptions || {};
+        obj.subscriber.entitlements = obj.subscriber.entitlements || {};
 
         var subData = {
             auto_resume_date: null,
@@ -43,25 +51,12 @@ if (!$response || !$response.body) {
             purchase_date: PAST
         };
 
-        obj.request_date = obj.request_date || new Date().toISOString();
-        obj.request_date_ms = obj.request_date_ms || Date.now();
-        obj.subscriber = obj.subscriber || {};
-        obj.subscriber.first_seen = obj.subscriber.first_seen || PAST;
-        obj.subscriber.last_seen = obj.subscriber.last_seen || new Date().toISOString();
-        obj.subscriber.original_app_user_id = obj.subscriber.original_app_user_id || "$RCAnonymousID:dgb141";
-        obj.subscriber.other_purchases = obj.subscriber.other_purchases || {};
-        obj.subscriber.non_subscriptions = obj.subscriber.non_subscriptions || {};
-        obj.subscriber.subscriptions = obj.subscriber.subscriptions || {};
-        obj.subscriber.entitlements = obj.subscriber.entitlements || {};
-
         obj.subscriber.subscriptions[goldProduct] = subData;
         obj.subscriber.entitlements["Gold"] = entData;
         obj.subscriber.entitlements["gold"] = entData;
 
         try {
-            $done({
-                body: JSON.stringify(obj)
-            });
+            $done({ body: JSON.stringify(obj) });
         } catch (err) {
             $done({});
         }
