@@ -432,17 +432,17 @@ if (ua.toLowerCase().includes("locket")) {
         sentry_profiles_sample_rate: "0"
     });
 
-    // ============================================================
+// ============================================================
     // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY
     // ============================================================
     Object.assign(obj.entries, {
         camera: JSON.stringify({
-            gold_max_duration: 60.0,
-            goldMaxDuration: 60.0,
-            max_duration: 60.0,
-            maxDuration: 60.0,
-            video_max_duration: 60.0,
-            videoMaxDuration: 60.0,
+            gold_max_duration: 20.0,
+            goldMaxDuration: 20.0,
+            max_duration: 20.0,
+            maxDuration: 20.0,
+            video_max_duration: 20.0,
+            videoMaxDuration: 20.0,
             ultra_wide: true,
             ultraWide: true,
             volume_button: true,
@@ -457,15 +457,15 @@ if (ua.toLowerCase().includes("locket")) {
             qualityMbps: 0.6
         }),
         camera_roll: JSON.stringify({
-            gold_max_duration: 30.0,
-            goldMaxDuration: 30.0,
-            video_max_duration: 30.0,
-            videoMaxDuration: 30.0,
-            max_duration: 30.0,
-            maxDuration: 30.0,
-            trim_max_duration: 30.0,
-            trimMaxDuration: 30.0,
-            camera_roll_max_duration: 30.0,
+            gold_max_duration: 20.0,
+            goldMaxDuration: 20.0,
+            video_max_duration: 20.0,
+            videoMaxDuration: 20.0,
+            max_duration: 20.0,
+            maxDuration: 20.0,
+            trim_max_duration: 20.0,
+            trimMaxDuration: 20.0,
+            camera_roll_max_duration: 20.0,
             quality_mbps: 0.6,
             qualityMbps: 0.6,
             flash_button: true
@@ -514,18 +514,16 @@ if (ua.toLowerCase().includes("locket")) {
         camera_max_zoom: "10.0",
         telephoto_enabled: "true",
         ultra_wide_enabled: "true",
-        max_video_duration: "60",
-        gold_max_video_duration: "60",
-        video_max_duration: "60",
-        longer_video_max_duration: "60",
+        max_video_duration: "20",
+        gold_max_video_duration: "20",
+        video_max_duration: "20",
+        longer_video_max_duration: "20",
         upload_main: "false",
         upload_main_image_quality: "0.9",
         upload_main_image_size: "1440",
         upload_thumbnail_image_quality: "0.8",
         upload_thumbnail_image_size: "1020"
     });
-
-    // ============================================================
     // 4. BẠN BÈ, GIỚI HẠN & ĐỀ XUẤT KẾT BẠN
     // ============================================================
     Object.assign(obj.entries, {
