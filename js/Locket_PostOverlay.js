@@ -1,7 +1,11 @@
 (function () {
   if (!$request || !$request.body) return $done({});
   var body;
-  try { body = JSON.parse($request.body); } catch (e) { return $done({}); }
+  try {
+    body = JSON.parse($request.body);
+  } catch (e) {
+    return $done({});
+  }
   if (!body || !body.data || !Array.isArray(body.data.overlays)) return $done({});
 
   var SPOTIFY_CUSTOM = {
@@ -18,12 +22,17 @@
 
   for (var i = 0; i < overlays.length; i++) {
     var ov = overlays[i];
-    if (!ov || !ov.data) continue;
+    if (!ov || !ov.data || typeof ov.data !== "object") continue;
 
     var isMusic = ov.data.type === "music" || ov.overlay_id === "caption:music";
     if (isMusic) {
+      if (!ov.data.payload || typeof ov.data.payload !== "object") {
+        ov.data.payload = {};
+      }
       var pl = ov.data.payload;
-      var realSong = (pl && pl.song_title) || ov.data.text || "Music";
+      var realSong = (typeof pl.song_title === "string" && pl.song_title.trim()) ||
+        (typeof ov.data.text === "string" && ov.data.text.trim()) ||
+        "Music";
 
       ov.alt_text = SPOTIFY_CUSTOM.headerText + " - " + realSong;
       ov.data.text = SPOTIFY_CUSTOM.headerText;
@@ -33,10 +42,8 @@
         colors: SPOTIFY_CUSTOM.bg
       };
 
-      if (pl && typeof pl === "object") {
-        pl.song_title = SPOTIFY_CUSTOM.headerText;
-        pl.artist = realSong;
-      }
+      pl.song_title = SPOTIFY_CUSTOM.headerText;
+      pl.artist = realSong;
       changed = true;
     }
   }
