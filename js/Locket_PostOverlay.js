@@ -6,7 +6,7 @@
   if (!body || !body.data || !Array.isArray(body.data.overlays)) return $done({});
 
   var SPOTIFY_CUSTOM = {
-    enabled: true, // Đổi thành false nếu muốn hiện đúng bài hát thật trên Spotify/Apple Music
+    enabled: false, // Đổi thành false nếu muốn hiện đúng bài hát thật trên Spotify/Apple Music
     title: "dgb đang nghe 🎵",
     artist: "DGB",
     bg: ["#1F1C18FF", "#8E6E3EFF"],
