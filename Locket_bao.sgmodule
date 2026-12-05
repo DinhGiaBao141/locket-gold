@@ -1,6 +1,6 @@
 #!name=Locket Gold by bao
-#!desc=LOCKET GOLD UPDATE BY DGB (@DinhGiaBao141)
-#!url=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/Locket_bao.sgmodule
+#!desc=LOCKETGOLD by DGB
+#!author=bao
 
 [Rule]
 AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
@@ -10,26 +10,28 @@ AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)
 [Header Rewrite]
 ^https?://api\.revenuecat\.com/.+/(receipts$|subscribers/?(.*?)*$) header-del x-revenuecat-etag
 ^https?://api\.revenuecat\.com/.+/(receipts$|subscribers/?(.*?)*$) header-del X-RevenueCat-ETag
-^https:\/\/firebaseremoteconfig\.googleapis\.com\/ header-del If-None-Match
-^https:\/\/firebaseremoteconfig\.googleapis\.com\/ header-del If-Modified-Since
-^https:\/\/firebaseremoteconfig\.googleapis\.com\/ header-del x-goog-if-none-match
-
-[Url Rewrite]
-^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$ 'https://camtu-photobooth.nlctu9305.workers.dev/generateCaption' 307
 
 [Script]
-Locket_DeleteHeader = type=http-request,pattern=^https?:\/\/(api\.(revenuecat|rc-backup)\.com|firebaseremoteconfig\.googleapis\.com)\/.+,requires-body=false,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/deleteHeader.js
+# 1. Xóa cache header
+deleteHeader = type=http-request, pattern=^https:\/\/(api\.(revenuecat|rc-backup)\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/deleteHeader.js, timeout=60
 
-Locket_Gold = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers\/[^\/]+)$,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/locket_bao.js
+# 2. Mở khóa Locket Gold (RevenueCat)
+locket_gold = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/locket_bao.js, requires-body=true, max-size=-1, timeout=60
 
-Locket_RC_US = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/Locket_rc_us.js
+# 3. Ép vùng US
+locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/Locket_rc_us.js, requires-body=true, timeout=60
 
-Locket_Unlocked = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/locket_unlocked.js
+# 4. Mở khóa tính năng, Diện mạo & Caption tùy chỉnh (Remote Config)
+locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/locket_unlocked.js, requires-body=true, max-size=-1, timeout=60
 
-# Photobooth & PostOverlay tự lưu trên repo của bạn
-Locket_Filters = type=http-request,pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/Locket_Filters.js,requires-body=true,max-size=-1,timeout=120
+# 5. Diện mạo & Photobooth
+locket_filters = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/Locket_Filters.js, requires-body=true, max-size=-1, timeout=120
 
-Locket_PostOverlay = type=http-request,pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?postMomentV2(?:\?.*)?$,script-path=https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/js/Locket_PostOverlay.js,requires-body=true,max-size=-1,timeout=30
+# 6. Caption AI (Quote & Breaking News)
+locket_captions = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$, script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/Locket_Captions.js, requires-body=true, max-size=-1, timeout=35
+
+# 7. Mặt nạ thẻ nhạc 2 dòng khi đăng bài
+locket_post_overlay = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?postMomentV2(?:\?.*)?$, script-path=https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/Locket_PostOverlay.js, requires-body=true, max-size=-1, timeout=30
 
 [MITM]
-hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebasestorage.googleapis.com
+hostname = %APPEND%, api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
