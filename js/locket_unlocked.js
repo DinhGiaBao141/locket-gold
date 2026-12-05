@@ -1051,7 +1051,10 @@ feature_discovery_popup_config: JSON.stringify({
                 ]
             },
         ])
-    });
+});
+    try {
+        $done({ body: JSON.stringify(obj) });
+    } catch (e) {
+        $done({});
+    }
 }
-
-$done({ body: JSON.stringify(obj) });
