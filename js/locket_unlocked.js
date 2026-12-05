@@ -782,6 +782,83 @@ feature_discovery_popup_config: JSON.stringify({
                     { overlay_id: "caption:genz_flex", source: "remote", alt_text: "Mood: Chill", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_widgets.png", source: "url" }, colors: ["#FF9A9E", "#FECFEF"] }, icon: { data: "camera.fill", type: "sf_symbol", color: "#FF007F" }, max_lines: 1, text: "Mood: Chill 💅", text_color: "#FFFFFF", type: "static_content" } },
                 ]
             }, {
+  section: "PremierLeague",
+  items: [
+    {
+      overlay_id: "caption:epl_mu",
+      source: "remote",
+      caption: {
+        background: { colors: ["#DA291C", "#991B1B"] },
+        icon: { data: "😈", type: "emoji" },
+        max_lines: 1,
+        text: "Quỷ Đỏ 😈",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:epl_arsenal",
+      source: "remote",
+      caption: {
+        background: { colors: ["#EF0107", "#9C824A"] },
+        icon: { data: "🔫", type: "emoji" },
+        max_lines: 1,
+        text: "Pháo Thủ 🔫",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:epl_liverpool",
+      source: "remote",
+      caption: {
+        background: { colors: ["#C8102E", "#00B2A9"] },
+        icon: { data: "🔴", type: "emoji" },
+        max_lines: 1,
+        text: "Lữ Đoàn Đỏ 🔴",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:epl_chelsea",
+      source: "remote",
+      caption: {
+        background: { colors: ["#034694", "#1D4ED8"] },
+        icon: { data: "💙", type: "emoji" },
+        max_lines: 1,
+        text: "The Blues 💙",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:epl_mancity",
+      source: "remote",
+      caption: {
+        background: { colors: ["#6CABDD", "#1C2C5B"] },
+        icon: { data: "🩵", type: "emoji" },
+        max_lines: 1,
+        text: "The Citizens 🩵",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    },
+    {
+      overlay_id: "caption:epl_tottenham",
+      source: "remote",
+      caption: {
+        background: { colors: ["#132257", "#475569"] },
+        icon: { data: "🐓", type: "emoji" },
+        max_lines: 1,
+        text: "Gà Trống 🐓",
+        text_color: "#FFFFFF",
+        type: "static_content"
+      }
+    }
+  ]
+},
+            {
                 section: "🔥 Hot Trend & Bắt Sóng 🚀",
                 items: [ { overlay_id: "caption:xuc_xac_random", source: "remote", caption: { background: { colors: ["#654EA3", "#EAAFC8"] }, icon: { data: "🎲", type: "emoji" }, max_lines: 1, text: ketQuaXucXac, text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:trend_chan_bo_may", source: "remote", caption: { background: { colors: ["#FF416C", "#FF4B2B"] }, icon: { data: "🔥", type: "emoji" }, max_lines: 1, text: "Chan bố mày đi", text_color: "#FFFFFF", type: "static_content" } },
