@@ -341,6 +341,8 @@ styleDgb = { colors: ["#9E001A", "#E63946", "#FFB703"], iconData: "🎆", iconTy
         styleDgb = { colors: ["#0077B6", "#00B4D8", "#FFD166"], iconData: "🏖️", iconType: "emoji", textColor: "#FFFFFF" };
     } else if (month >= 9 && month <= 11) {
   styleDgb = { colors: ["#9C4221", "#DD6B20", "#FBD38D"], iconData: "🍂", iconType: "emoji", textColor: "#FFFDF7", imageUrl: BASE_IMG_URL + "bg_autumn.png" };
+    } else if (month === 12 || month <= 2) {
+        styleDgb = { colors: ["#3F51B5", "#1A237E", "#DCEEFF"], iconData: "❄️", iconType: "emoji", textColor: "#FFFFFF", imageUrl: BASE_IMG_URL + "bg_winter_snow.png" };
     }
 
     // ============================================================
