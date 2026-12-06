@@ -235,12 +235,13 @@ if (ua.toLowerCase().includes("locket")) {
     var dayOfWeek = now.getDay(); // 0: Chủ nhật, 4: Thứ Năm
     var weekOfMonth = Math.ceil(day / 7);
 
-    // Mặc định ngày thường: Gold ánh kim sang trọng
+// Mặc định ngày thường: Gold ánh kim sang trọng
     var styleDgb = {
         colors: ["#BF953F", "#FCF6BA", "#AA771C"],
         iconData: "👑",
         iconType: "emoji",
-        textColor: "#2B1B00"
+        textColor: "#2B1B00",
+        imageUrl: null
     };
 
     // --- THÁNG 1 ---
