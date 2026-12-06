@@ -235,13 +235,13 @@ if (ua.toLowerCase().includes("locket")) {
     var dayOfWeek = now.getDay(); // 0: Chủ nhật, 4: Thứ Năm
     var weekOfMonth = Math.ceil(day / 7);
 
-// Mặc định ngày thường: Gold ánh kim sang trọng
-    var styleDgb = {
-        colors: ["#BF953F", "#FCF6BA", "#AA771C"],
-        iconData: "👑",
+// Mặc định ngày thường: winter_pink
+var styleDgb = {
+        colors: ["#A1C4FD", "#C2E9FB", "#E0F7FA"],
+        iconData: "☁️",
         iconType: "emoji",
-        textColor: "#2B1B00",
-        imageUrl: null
+        textColor: "#1A237EE6",
+        imageUrl: BASE_IMG_URL + "bg_winter_pink.png"
     };
 
     // --- THÁNG 1 ---
