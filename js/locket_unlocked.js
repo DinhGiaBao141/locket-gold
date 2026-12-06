@@ -1,3 +1,4 @@
+var BASE_IMG_URL = "https://cdn.jsdelivr.net/gh/DinhGiaBao141/locket-gold@main/js/assets/";
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = JSON.parse($response.body);
 
