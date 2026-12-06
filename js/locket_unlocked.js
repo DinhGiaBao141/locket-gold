@@ -318,7 +318,7 @@ if (ua.toLowerCase().includes("locket")) {
     } else if (month === 10 && day === 20) {
         styleDgb = { colors: ["#B5179E", "#F72585", "#FFC2D1"], iconData: "🌹", iconType: "emoji", textColor: "#FFFFFF" };
     } else if (month === 10 && day >= 25 && day <= 31) {
-        styleDgb = { colors: ["#160B24", "#7B2CBF", "#FF6D00"], iconData: "🎃", iconType: "emoji", textColor: "#FFE5B4" };
+        styleDgb = { colors: ["#160B24", "#7B2CBF", "#FF6D00"], iconData: "🎃", iconType: "emoji", textColor: "#FFE5B4", imageUrl: BASE_IMG_URL + "bg_halloween.png" };
     }
     // --- THÁNG 11 ---
     else if (month === 11 && day === 11) {
@@ -330,9 +330,9 @@ if (ua.toLowerCase().includes("locket")) {
     }
     // --- THÁNG 12 ---
     else if (month === 12 && day >= 1 && day <= 26) {
-        styleDgb = { colors: ["#0B3C5D", "#1D70B8", "#DCEEFF"], iconData: "🎄", iconType: "emoji", textColor: "#FFFFFF" };
+styleDgb = { colors: ["#0B3C5D", "#1D70B8", "#DCEEFF"], iconData: "🎄", iconType: "emoji", textColor: "#FFFFFF", imageUrl: BASE_IMG_URL + "bg_christmas.png" };
     } else if (month === 12 && day >= 27) {
-        styleDgb = { colors: ["#9E001A", "#E63946", "#FFB703"], iconData: "🎆", iconType: "emoji", textColor: "#FFF8D6" };
+styleDgb = { colors: ["#9E001A", "#E63946", "#FFB703"], iconData: "🎆", iconType: "emoji", textColor: "#FFF8D6", imageUrl: BASE_IMG_URL + "bg_firework.png" };
     }
     // --- PHÂN MÙA CHUNG KHI KHÔNG CÓ NGÀY LỄ CỤ THỂ ---
     else if (month >= 3 && month <= 5) {
@@ -340,7 +340,7 @@ if (ua.toLowerCase().includes("locket")) {
     } else if (month >= 6 && month <= 8) {
         styleDgb = { colors: ["#0077B6", "#00B4D8", "#FFD166"], iconData: "🏖️", iconType: "emoji", textColor: "#FFFFFF" };
     } else if (month >= 9 && month <= 11) {
-        styleDgb = { colors: ["#9C4221", "#DD6B20", "#FBD38D"], iconData: "🍂", iconType: "emoji", textColor: "#FFFDF7" };
+  styleDgb = { colors: ["#9C4221", "#DD6B20", "#FBD38D"], iconData: "🍂", iconType: "emoji", textColor: "#FFFDF7", imageUrl: BASE_IMG_URL + "bg_autumn.png" };
     }
 
     // ============================================================
@@ -1279,10 +1279,10 @@ if (ua.toLowerCase().includes("locket")) {
                     { overlay_id: "caption:rainy_day", source: "remote", caption: { background: { image: { type: "image", data: "cloud_cover", source: "local" }, colors: ["#6D4C41", "#8D6E63", "#BCAAA4"] }, icon: { data: "☕", type: "emoji" }, max_lines: 1, text: "Rainy Day ☕🌧️", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:cam_lanh", source: "remote", caption: { background: { colors: ["#2193B0", "#6DD5ED"] }, icon: { data: "🤧", type: "emoji" }, max_lines: 1, text: "Cảm lạnh", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:bau_troi_da_ly_huong", source: "remote", caption: { background: { colors: ["#B8A1D9", "#D8C6E8", "#A9B8E8"] }, icon: { type: "sf_symbol", data: "cloud.moon.fill", color: "#FFFFFF" }, max_lines: 2, text: "nhìn bầu trời màu dạ lý hương", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:night_vibes", source: "remote", caption: { background: { colors: ["#B993D6", "#8CA6DB", "#C9B1FF"] }, icon: { data: "🪐", type: "emoji" }, max_lines: 1, text: "Night Vibes 🌌", text_color: "#FFFFFFE6", type: "static_content" } },
+     { overlay_id: "caption:night_vibes", source: "remote", caption: { background: { image: { type: "image", data: BASE_IMG_URL + "bg_winter.png", source: "url" }, colors: ["#B993D6", "#8CA6DB", "#C9B1FF"] }, icon: { data: "🪐", type: "emoji" }, max_lines: 1, text: "Night Vibes 🌌", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:2am_thoughts", source: "remote", daily_start_hour: 1, daily_end_hour: 3, caption: { background: { colors: ["#0F2027", "#203A43", "#2C5364"] }, icon: { type: "sf_symbol", data: "cloud.bolt.fill", color: "#FFFFFFE6" }, max_lines: 1, text: "2:00 AM Thoughts 🌙", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:ngu_ngon", source: "remote", caption: { background: { colors: ["#3F51B5", "#1A237E"] }, icon: { type: "sf_symbol", data: "moon.zzz.fill", color: "#FFFFFFE6" }, max_lines: 1, text: "Ngủ ngon", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:sweet_dream", source: "remote", caption: { background: { colors: ["#A1C4FD", "#C2E9FB", "#E0F7FA"] }, icon: { data: "☁️", type: "emoji" }, max_lines: 1, text: "Sweet Dream 🧊", text_color: "#1A237EE6", type: "static_content" } },
+                    { overlay_id: "caption:ngu_ngon", source: "remote", caption: { background: { image: { type: "image", data: BASE_IMG_URL + "bg_winter_snow.png", source: "url" }, colors: ["#3F51B5", "#1A237E"] }, icon: { type: "sf_symbol", data: "moon.zzz.fill", color: "#FFFFFFE6" }, max_lines: 1, text: "Ngủ ngon", text_color: "#FFFFFFE6", type: "static_content" } },
+                    { overlay_id: "caption:sweet_dream", source: "remote", caption: { background: { image: { type: "image", data: BASE_IMG_URL + "bg_winter_pink.png", source: "url" }, colors: ["#A1C4FD", "#C2E9FB", "#E0F7FA"] }, icon: { data: "☁️", type: "emoji" }, max_lines: 1, text: "Sweet Dream 🧊", text_color: "#1A237EE6", type: "static_content" } },
                     { overlay_id: "caption:nhiem_vu_di_ngu", source: "remote", caption: { background: { colors: ["#172554", "#334EAC", "#91A7FF"] }, icon: { data: "🫡", type: "emoji" }, max_lines: 2, text: "nhiệm vụ hệ thống: đi ngủ", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:da_den_luc_tat_nguon", source: "remote", caption: { background: { colors: ["#283593", "#5C6BC0", "#B3C5FF"] }, icon: { data: "😴", type: "emoji" }, max_lines: 1, text: "đã đến lúc tắt nguồn", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:nao_nghi_lam_tay_van_online", source: "remote", caption: { background: { colors: ["#FF6B35", "#FF9F1C", "#FFE0A3"] }, icon: { data: "🤡", type: "emoji" }, max_lines: 2, text: "não nghỉ làm, tay vẫn online", text_color: "#672812", type: "static_content" } },
