@@ -840,36 +840,6 @@ if (ua.toLowerCase().includes("locket")) {
                 ]
             },
             {
-    section: "✨ Test GIF",
-    items: [
-        {
-            overlay_id: "caption:gif_winter_pink",
-            source: "remote",
-            caption: {
-                type: "static_content",
-                text: "Đông ấm áp",
-                localized_text: {
-                    en: "Đông ấm áp",
-                    vi: "Đông ấm áp",
-                    vn: "Đông ấm áp"
-                },
-                text_color: "#FFFFFF",
-                max_lines: 1,
-                background: {
-                    colors: ["#831843", "#BE185D", "#F472B6"],
-                    image: {
-                        type: "image",
-                        source: "url",
-                        data: "https://files.catbox.moe/3o7kzl.png"
-                    },
-                    image_url: "https://files.catbox.moe/3o7kzl.png"
-                },
-                suggested_reactions: ["🌸", "❄️", "💖", "✨"]
-            }
-        }
-    ]
-},
-            {
                 section: "🎨 Decorative by bao",
                 items: [
                     { overlay_id: "caption:dgb_event", source: "remote", caption: { background: dgbBackground, icon: dgbIcon, max_lines: 1, text: "dgb", text_color: styleDgb.textColor, type: "static_content" } },
