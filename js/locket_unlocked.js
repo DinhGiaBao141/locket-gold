@@ -761,31 +761,6 @@ if (ua.toLowerCase().includes("locket")) {
                     }
                 ]
             },
-{
-    section: "✨ Test GIF",
-    items: [
-        {
-            overlay_id: "caption:gif_winter_pink",
-            source: "remote",
-            caption: {
-                type: "static_content",
-                text: "Đông ấm áp",
-                text_color: "#FFFFFF",
-                max_lines: 1,
-                background: {
-                    colors: ["#831843", "#BE185D", "#F472B6"],
-                    image: {
-                        type: "image",
-                        source: "url",
-                        data: "https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/gifs/bg_winter_pink.gif"
-                    },
-                    image_url: "https://raw.githubusercontent.com/DinhGiaBao141/locket-gold/main/gifs/bg_winter_pink.gif"
-                },
-                suggested_reactions: ["🌸", "❄️", "💖", "✨"]
-            }
-        }
-    ]
-},
             {
                 section: "🎲 Câu Trend & Ca Dao Mỗi Ngày",
                 items: [
